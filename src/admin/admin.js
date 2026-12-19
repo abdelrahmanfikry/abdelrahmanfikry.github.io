@@ -82,13 +82,18 @@ const VIEWS = {
       <label>نبذة<textarea rows="3" data-k="bio">${esc(p.bio)}</textarea></label>
       <div class="row"><label class="inline"><input type="checkbox" data-k="available" ${p.available ? 'checked' : ''}>متاح لفرص جديدة</label></div>
       ${f('availableText', 'نص "متاح"')}</div>
-    <div class="card"><h3>التواصل والروابط</h3><div class="grid">${f('email', 'البريد', 'email')}${f('phone', 'الموبايل')}${f('whatsapp', 'واتساب (بالكود الدولي)')}${f('github', 'GitHub', 'url')}${f('linkedin', 'LinkedIn', 'url')}${f('cv', 'رابط السيرة الذاتية PDF', 'url')}</div>
+    <div class="card"><h3>التواصل والروابط</h3><div class="grid">${f('email', 'البريد', 'email')}${f('phone', 'الموبايل')}${f('whatsapp', 'واتساب (بالكود الدولي)')}${f('github', 'GitHub', 'url')}${f('linkedin', 'LinkedIn', 'url')}</div>
+      <div class="row" id="cvrow"></div>
       <label>عنوان قسم التواصل<input type="text" id="ct" value="${esc(SITE.contactTitle)}"></label></div>`;
     S.getImage(p.photo).then(u => { if (u) $('#ph').src = u; });
     const m = $('#main'); track(m);
     m.querySelectorAll('[data-k]').forEach(i => i.oninput = i.onchange = () => { p[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.value; });
     $('#ct').oninput = e => SITE.contactTitle = e.target.value;
     $('#phf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; toast('بيرفع…'); const d = await S.shrinkImage(fl, 900); p.photo = await S.putImage(d); $('#ph').src = d; DIRTY = true; toast('اترفعت — اضغط حفظ'); };
+    const cvRow = () => { $('#cvrow').innerHTML = [['cv','PDF','application/pdf'],['cvDocx','Word','.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document']].map(([k,l,a]) => `<label class="btn" style="display:inline-flex;align-items:center">${p[k] ? 'تم: ' : ''}السيرة الذاتية ${l}<input type="file" accept="${a}" data-cv="${k}" hidden></label>${p[k] ? `<button class="btn sm danger" data-cvx="${k}">حذف ${l}</button>` : ''}`).join('');
+      document.querySelectorAll('[data-cv]').forEach(i => i.onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { toast('بيرفع…'); p[i.dataset.cv] = await S.putImage(await S.readFile(fl)); DIRTY = true; toast('اترفع — اضغط حفظ'); cvRow(); } catch (err) { toast(err.message); } });
+      document.querySelectorAll('[data-cvx]').forEach(b => b.onclick = () => { p[b.dataset.cvx] = ''; DIRTY = true; cvRow(); }); };
+    cvRow();
     $('#phx').onclick = () => { p.photo = ''; $('#ph').removeAttribute('src'); DIRTY = true; };
     $('#save').onclick = saveSite;
   },
