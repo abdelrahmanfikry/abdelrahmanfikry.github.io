@@ -13,7 +13,8 @@ export const DEFAULT_SITE = {
     whatsapp: '',
     github: 'https://github.com/',
     linkedin: 'https://linkedin.com/',
-    cv: ''
+    cv: '',
+    cvDocx: ''
   },
   theme: { style: 'midnight', accent: '#4CB782', font: 'Inter', lang: 'en' },
   sections: [

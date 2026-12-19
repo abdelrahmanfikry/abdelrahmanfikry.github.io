@@ -68,6 +68,14 @@ export async function shrinkImage(file, max = 1200) {
   while (out.length > 700000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/webp', q); }
   return out;
 }
+// Small documents (the CV) are stored the same way as images: one document each.
+export function readFile(file, max = 700000) {
+  return new Promise((ok, no) => {
+    const r = new FileReader();
+    r.onload = () => (r.result.length > max ? no(new Error('الملف أكبر من 500KB')) : ok(r.result));
+    r.onerror = () => no(r.error); r.readAsDataURL(file);
+  });
+}
 export async function putImage(dataUrl) {
   const id = uid();
   if (DEMO) { L.set('img_' + id, dataUrl); return id; }
