@@ -1,35 +1,82 @@
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { getImage } from '../lib/store.js';
+// Shared building blocks: the section frame, the asset helper and one icon set.
 
-export function Section({ id, label, kicker, children, className = '' }) {
+// Public files resolve against Vite's base, so the same build works at any path.
+export const asset = p => (p ? `${import.meta.env.BASE_URL}${p.replace(/^\.?\//, '')}` : '');
+
+// Images uploaded from the dashboard are stored by id; resolve them after mount.
+export function useImage(id) {
+  const [u, setU] = useState(/^(https?:|data:)/.test(id || '') ? id : '');
+  useEffect(() => { if (id) getImage(id).then(setU); else setU(''); }, [id]);
+  return u;
+}
+
+// Two section rhythms. "band" is a dense section on a raised full-width surface;
+// "open" sits on the page background with more air. The page alternates them.
+export function Section({ id, label, kicker, band = false, children, intro }) {
   return (
-    <section id={id} className={`container-x scroll-mt-24 py-20 sm:py-28 ${className}`}>
-      <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }} className="mb-10 flex flex-col gap-3">
-        <span className="eyebrow"><span className="accent">{kicker}</span> / {id}</span>
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{label}</h2>
-      </motion.div>
-      {children}
+    <section id={id} aria-labelledby={`${id}-title`} className={band ? 'border-y border-line bg-ink-900' : ''}>
+      <div className={`page ${band ? 'py-10 sm:py-12' : 'py-12 sm:py-16'}`}>
+        <header className="reveal mb-5 flex max-w-measure flex-col gap-1">
+          <p className="eyebrow">{kicker} / {label}</p>
+          <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{label}</h2>
+          {intro && <p className="prose-body mt-1">{intro}</p>}
+        </header>
+        {children}
+      </div>
     </section>
   );
 }
 
-export const reveal = (i = 0) => ({ initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.6, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] } });
-
-export function spotlight(e) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-}
-
+// One stroke icon set: 24px grid, 1.75 stroke, round caps.
 const P = {
   github: 'M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
   linkedin: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
   arrow: 'M7 17 17 7M8 7h9v9',
-  pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  right: 'M5 12h14M13 6l6 6-6 6',
   mail: 'M4 4h16v16H4zM4 6l8 7 8-7',
   check: 'M20 6 9 17l-5-5',
   x: 'M18 6 6 18M6 6l12 12',
-  wa: 'M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z'
+  download: 'M12 3v12m0 0-5-5m5 5 5-5M4 21h16',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 1 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z',
+  chevron: 'm6 9 6 6 6-6'
 };
-export function Icon({ name, size = 18, className = '' }) {
-  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}><path d={P[name]} /></svg>;
+export function Icon({ name, size = 16, className = '' }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${className}`}>
+      <path d={P[name]} />
+    </svg>
+  );
+}
+
+// CV download: one control, offering only the formats that exist. Files uploaded
+// from the dashboard are stored as data URLs; a plain link also works.
+function useFile(id) {
+  const [u, setU] = useState(/^(https?:|data:)/.test(id || '') ? id : '');
+  useEffect(() => { if (id && !u) getImage(id).then(setU); }, [id]);
+  return u;
+}
+export function CvButton({ p, className = 'btn-ghost' }) {
+  const pdf = useFile(p.cv), docx = useFile(p.cvDocx);
+  const name = (p.name || 'CV').replace(/\s+/g, '-');
+  if (!pdf && !docx) return null;
+  if (!docx || !pdf) {
+    const href = pdf || docx;
+    return <a href={href} download={`${name}-CV.${pdf ? 'pdf' : 'docx'}`} className={className}><Icon name="download" />Download CV <span className="text-muted">{pdf ? 'PDF' : 'Word'}</span></a>;
+  }
+  return (
+    <details className="group relative">
+      <summary className={`${className} cursor-pointer list-none`}>
+        <Icon name="download" />Download CV<Icon name="chevron" className="transition group-open:rotate-180" />
+      </summary>
+      <div className="card absolute start-0 top-full z-20 mt-1 flex min-w-full flex-col p-1">
+        <a href={pdf} download={`${name}-CV.pdf`} className="btn justify-start hover:bg-ink-800">PDF</a>
+        <a href={docx} download={`${name}-CV.docx`} className="btn justify-start hover:bg-ink-800">Word (.docx)</a>
+      </div>
+    </details>
+  );
 }
