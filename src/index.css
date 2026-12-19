@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --accent: #4ade80; --accent-rgb: 74 222 128; }
+html { scroll-behavior: smooth; }
+body { @apply bg-ink-950 text-zinc-200 font-sans antialiased; }
+html[dir="rtl"] body { @apply font-ar; }
+::selection { background: rgb(var(--accent-rgb) / .3); color: #fff; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .card { @apply relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900/70 backdrop-blur; }
+  .eyebrow { @apply font-mono text-xs uppercase tracking-[0.2em] text-zinc-400; }
+  .accent { color: var(--accent); }
+  .btn { @apply inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 text-sm font-medium transition; }
+  .btn-primary { @apply btn text-ink-950; background: var(--accent); }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-ghost { @apply btn border border-white/10 text-zinc-200 hover:border-white/25 hover:bg-white/5; }
+  .grid-bg { background-image: linear-gradient(rgb(255 255 255 / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .035) 1px, transparent 1px); background-size: 56px 56px; }
+}
+
+/* spotlight that follows the pointer on cards */
+.spot::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / .10), transparent 45%); }
+.spot:hover::before { opacity: 1; }
+.spot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / .55), transparent 40%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.spot:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-blink { animation: none !important; }
+}
