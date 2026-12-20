@@ -35,7 +35,7 @@ export default function Terminal({ id, label, kicker, site, projects }) {
     skills: () => [site.skills.join(' · ')],
     experience: () => site.experience.map(e => `  ${tx(e, 'role')} @ ${tx(e, 'company')}  (${[tx(e, 'from'), tx(e, 'to')].filter(Boolean).join(' – ')})`),
     modules: () => [`${ODOO_WORK.length} Odoo deliveries in production:`, ...ODOO_WORK.map(w => `  ✓ ${(lang === 'ar' ? w.ar : w.en).padEnd(34)} ${w.mod}`), '', 'tip: goto odoo'],
-    odoo: a => (/version|-v/.test(a) ? ['Odoo 17.0, Odoo 19.0 (Enterprise) · Python 3 · PostgreSQL'] : ['usage: odoo --version']),
+    odoo: a => (/version|-v/.test(a) ? ['Odoo 16.0, Odoo 19.0 (Enterprise) · Python 3 · PostgreSQL'] : ['usage: odoo --version']),
     github: async () => {
       const u = gh(p.github); if (!u) return ['github: no profile set'];
       const r = await fetch(`https://api.github.com/users/${u}/repos?per_page=8&sort=pushed`).then(x => x.json()).catch(() => null);

@@ -22,7 +22,7 @@ export function Typed() {
   return <span>{txt}<span className="caret" aria-hidden="true" /></span>;
 }
 
-const STACK = ['Odoo 17', 'Odoo 19', 'Python', 'PostgreSQL', 'OWL', 'QWeb', 'XML-RPC', 'ZATCA', 'Record rules', 'Server actions', 'Studio', 'Docker', 'Linux', 'Git', 'GitHub Actions', 'Firebase', 'React', 'Cloudflare'];
+const STACK = ['Odoo 16', 'Odoo 19', 'Python', 'PostgreSQL', 'OWL', 'QWeb', 'XML-RPC', 'ZATCA', 'Record rules', 'Server actions', 'Studio', 'Docker', 'Linux', 'Git', 'GitHub Actions', 'Firebase', 'React', 'Cloudflare'];
 
 // Lights up the last few words of the headline.
 function Headline({ text }) {
