@@ -32,11 +32,11 @@ export const DEFAULT_SITE = {
   sections: [
     { key: 'bento', label: 'About', label_ar: 'نبذة', visible: true },
     { key: 'cases', label: 'Case studies', label_ar: 'دراسات حالة', visible: true },
+    { key: 'odoowork', label: 'Odoo work', label_ar: 'شغلي في أودو', visible: true },
     { key: 'experience', label: 'Experience', label_ar: 'الخبرة', visible: true },
-    { key: 'projects', label: 'Work', label_ar: 'الأعمال', visible: true },
     { key: 'contact', label: 'Contact', label_ar: 'تواصل', visible: true },
     // Kept for the dashboard: switch any of these back on from there.
-    { key: 'odoowork', label: 'Odoo work', label_ar: 'شغلي في أودو', visible: false },
+    { key: 'projects', label: 'Work', label_ar: 'الأعمال', visible: false },
     { key: 'odoo', label: 'Odoo, live', label_ar: 'أودو مباشرة', visible: false },
     { key: 'github', label: 'On GitHub', label_ar: 'على GitHub', visible: false },
     { key: 'infra', label: 'How I ship', label_ar: 'كيف أسلّم', visible: false },
@@ -50,12 +50,10 @@ export const DEFAULT_SITE = {
   ],
   experience: [
     { role: 'Odoo Implementor & Developer', role_ar: 'منفّذ ومطوّر أودو', company: 'Meshkati Trading Company', from: '', to: 'Present', to_ar: 'حتى الآن',
-      note: 'Run a multi-company Odoo 19 for trading, manufacturing and retail. Build custom modules, design access groups and record rules, configure MRP, POS and ZATCA e-invoicing, and handle tickets from users in Arabic, English and Chinese.',
-      note_ar: 'أدير نظام أودو 19 متعدد الشركات للتجارة والتصنيع والتجزئة. أبني موديولات مخصصة، وأصمم مجموعات الصلاحيات وقواعد السجلات، وأهيّئ التصنيع ونقاط البيع والفوترة الإلكترونية، وأتابع تذاكر المستخدمين بالعربية والإنجليزية والصينية.' },
-    { role: 'Python Instructor', role_ar: 'مدرّب بايثون', company: 'Beginner and intermediate courses', company_ar: 'دورات للمبتدئين والمتوسطين', from: '', to: 'Present', to_ar: 'حتى الآن',
-      note: 'Teach Python from first principles to working projects.', note_ar: 'أدرّس بايثون من الأساسيات حتى المشاريع العملية.' }
+      note: 'Run a multi-company Odoo 16 and 19 setup for trading, manufacturing and retail. Build custom modules, design access groups and record rules, configure MRP, POS and ZATCA e-invoicing, and handle tickets from users in Arabic, English and Chinese.',
+      note_ar: 'أدير نظام أودو 16 و19 متعدد الشركات للتجارة والتصنيع والتجزئة. أبني موديولات مخصصة، وأصمم مجموعات الصلاحيات وقواعد السجلات، وأهيّئ التصنيع ونقاط البيع والفوترة الإلكترونية، وأتابع تذاكر المستخدمين بالعربية والإنجليزية والصينية.' }
   ],
-  skills: ['Odoo 16', 'Odoo 19', 'Python', 'PostgreSQL', 'OWL / JavaScript', 'QWeb', 'XML-RPC / JSON-RPC', 'Access rights & record rules', 'MRP', 'Point of Sale', 'ZATCA e-invoicing', 'Multi-company', 'Docker', 'Linux', 'Git', 'GitHub Actions', 'Firebase', 'Cloudflare'],
+  skills: ['Odoo 16', 'Odoo 19', 'Python', 'PostgreSQL', 'OWL / JavaScript', 'QWeb', 'XML-RPC / JSON-RPC', 'Access rights & record rules', 'MRP', 'Point of Sale', 'ZATCA e-invoicing', 'Multi-company', 'Accounting', 'Inventory', 'HR & Expenses', 'Studio', 'Automations & server actions'],
   certs: [],
   contactTitle: 'Need Odoo that fits? Let’s talk.',
   contactTitle_ar: 'تحتاج أودو يناسب عملك؟ لنتحدث.'
