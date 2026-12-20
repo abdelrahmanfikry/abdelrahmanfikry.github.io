@@ -15,7 +15,7 @@ export default function CaseStudies({ id, label }) {
       <header className="reveal page mb-6 flex flex-col items-center gap-2 text-center">
         <p className="eyebrow">{label}</p>
         <h2 id={`${id}-title`} className="display text-balance text-4xl font-semibold text-fg sm:text-6xl">{ar ? 'مشكلة حقيقية. حل يعمل.' : 'Real problems. Fixes that ship.'}</h2>
-        <p className="prose-body">{ar ? 'خمس حالات من الإنتاج، كل واحدة بمشكلتها وحلّها ونتيجتها.' : 'Five deliveries from production, each with the problem, the fix and what changed.'}</p>
+        <p className="prose-body">{ar ? `${CASES.length} حالات من الإنتاج، كل واحدة بمشكلتها وحلّها ونتيجتها.` : `${CASES.length} deliveries from production, each with the problem, the fix and what changed.`}</p>
       </header>
       <ul ref={rail} className="rail" aria-label={label}>
         {CASES.map((c, n) => (
