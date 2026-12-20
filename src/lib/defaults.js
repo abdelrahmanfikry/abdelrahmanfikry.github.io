@@ -18,7 +18,7 @@ export const DEFAULT_SITE = {
     availableText: 'Open to Odoo projects and full-time roles',
     availableText_ar: 'متاح لمشاريع أودو والوظائف بدوام كامل',
     photo: '',
-    email: '',
+    email: 'abdelrahmanfikry1@gmail.com',
     phone: '',
     whatsapp: '',
     github: 'https://github.com/abdelrahmanfikry',
@@ -29,21 +29,22 @@ export const DEFAULT_SITE = {
   theme: { style: 'midnight', accent: '#4CB782', font: 'Inter', lang: 'en' },
   sections: [
     { key: 'bento', label: 'About', label_ar: 'نبذة', visible: true },
-    { key: 'odoo', label: 'Odoo, live', label_ar: 'أودو مباشرة', visible: true },
     { key: 'cases', label: 'Case studies', label_ar: 'دراسات حالة', visible: true },
-    { key: 'odoowork', label: 'Odoo work', label_ar: 'شغلي في أودو', visible: true },
-    { key: 'projects', label: 'Sites & apps', label_ar: 'مواقع وتطبيقات', visible: true },
-    { key: 'github', label: 'On GitHub', label_ar: 'على GitHub', visible: true },
-    { key: 'infra', label: 'How I ship', label_ar: 'كيف أسلّم', visible: true },
-    { key: 'terminal', label: 'Terminal', label_ar: 'الطرفية', visible: true },
     { key: 'experience', label: 'Experience', label_ar: 'الخبرة', visible: true },
-    { key: 'contact', label: 'Contact', label_ar: 'تواصل', visible: true }
+    { key: 'projects', label: 'Work', label_ar: 'الأعمال', visible: true },
+    { key: 'contact', label: 'Contact', label_ar: 'تواصل', visible: true },
+    // Kept for the dashboard: switch any of these back on from there.
+    { key: 'odoowork', label: 'Odoo work', label_ar: 'شغلي في أودو', visible: false },
+    { key: 'odoo', label: 'Odoo, live', label_ar: 'أودو مباشرة', visible: false },
+    { key: 'github', label: 'On GitHub', label_ar: 'على GitHub', visible: false },
+    { key: 'infra', label: 'How I ship', label_ar: 'كيف أسلّم', visible: false },
+    { key: 'terminal', label: 'Terminal', label_ar: 'الطرفية', visible: false }
   ],
   stats: [
-    { value: '16 & 19', label: 'Odoo versions in production', label_ar: 'إصدارات أودو في الإنتاج' },
+    { value: '1,838', label: 'Odoo tickets solved in production', label_ar: 'تذكرة أودو محلولة في الإنتاج' },
+    { value: '375', label: 'Record rules written', label_ar: 'قاعدة سجلات كتبتها' },
     { value: '11', label: 'Companies in one multi-company instance', label_ar: 'شركة في نظام واحد متعدد الشركات' },
-    { value: '3', label: 'Languages per module: Arabic, English, Chinese', label_ar: 'لغات لكل موديول: عربي وإنجليزي وصيني' },
-    { value: 'ZATCA', label: 'Saudi e-invoicing compliance', label_ar: 'امتثال الفوترة الإلكترونية السعودية' }
+    { value: '16 & 19', label: 'Odoo versions in production', label_ar: 'إصدارات أودو في الإنتاج' }
   ],
   experience: [
     { role: 'Odoo Implementor & Developer', role_ar: 'منفّذ ومطوّر أودو', company: 'Meshkati Trading Company', from: '', to: 'Present', to_ar: 'حتى الآن',
