@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Section, Icon } from './ui.jsx';
 import { useT } from '../lib/i18n.jsx';
-import { ODOO_AREAS, ODOO_WORK } from '../lib/odoo-work.js';
+import { ODOO_AREAS, ODOO_WORK, COVERAGE } from '../lib/odoo-work.js';
 
 // The Odoo catalogue: every card is a real production delivery, shown the way
 // Odoo itself would frame it (model on top, record title, how it was built).
@@ -17,6 +17,19 @@ export default function OdooWork({ id, label, kicker }) {
     <Section id={id} label={label} kicker={kicker} band title={ar ? 'شغل أودو، بالتفصيل.' : 'Odoo work, in detail.'}
       intro={ar ? 'تنفيذات حقيقية في بيئة إنتاج متعددة الشركات: تجارة وتصنيع وتجزئة، من السعودية والإمارات حتى مصانع الصين. كل بطاقة مشكلة حقيقية وطريقة حلّها.'
         : 'Real deliveries on a multi-company production system: trading, manufacturing and retail, from Saudi Arabia and the UAE to factories in China. Every card is a real problem and how I solved it.'}>
+      <div className="card reveal mx-auto mb-8 max-w-measure bg-white p-4">
+        <p className="text-center text-xl font-semibold text-fg">{ar ? 'التذاكر المحلولة حسب المجال' : 'Solved tickets by area'}</p>
+        <p className="mb-3 text-center text-sm text-muted">{ar ? 'معدودة من عناوين التذاكر في نظام الإنتاج، والتذكرة قد تمس أكثر من مجال.' : 'Counted from ticket titles on the live system; one ticket can touch more than one area.'}</p>
+        <ul className="flex flex-col gap-1">
+          {COVERAGE.map(([en, a, n]) => (
+            <li key={en} className="grid grid-cols-12 items-center gap-1 text-sm">
+              <span className="col-span-5 text-fg sm:col-span-4">{ar ? a : en}</span>
+              <span className="col-span-5 h-1 overflow-hidden rounded-full bg-ink-900 sm:col-span-7"><span className="bar-fill block h-full rounded-full" style={{ width: `${Math.round(n / COVERAGE[0][2] * 100)}%` }} /></span>
+              <bdi dir="ltr" className="col-span-2 text-end font-semibold text-fg sm:col-span-1">{n}</bdi>
+            </li>
+          ))}
+        </ul>
+      </div>
       <p className="reveal mb-4 text-center text-base text-muted">{ar ? `${ODOO_WORK.length} حالة موثّقة من الإنتاج، مقسّمة حسب المجال.` : `${ODOO_WORK.length} production deliveries, grouped by area.`}</p>
 
       <div role="group" aria-label={ar ? 'المجالات' : 'Areas'} className="mb-4 flex flex-wrap justify-center gap-1">
