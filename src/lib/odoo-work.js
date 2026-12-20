@@ -5,6 +5,8 @@ export const ODOO_AREAS = [
   ['inventory', 'Inventory & quality', 'المخزون والجودة'],
   ['pos', 'Point of Sale', 'نقاط البيع'],
   ['accounting', 'Accounting & reports', 'المحاسبة والتقارير'],
+  ['sales', 'Sales & CRM', 'المبيعات وإدارة العملاء'],
+  ['mrp', 'Manufacturing & PLM', 'التصنيع وإدارة المنتج'],
   ['hr', 'HR & operations', 'الموارد البشرية والتشغيل'],
   ['integration', 'Integrations & automation', 'التكامل والأتمتة'],
   ['platform', 'Engineering & delivery', 'الهندسة والتسليم']
@@ -21,6 +23,22 @@ export const ODOO_COUNTS = [
   ['198', 'server actions', 'إجراء خادم'],
   ['141', 'views', 'واجهة'],
   ['118', 'custom fields', 'حقل مخصص']
+];
+
+// Solved production tickets by Odoo area, counted from ticket titles on the
+// live system (a ticket can touch more than one area).
+export const COVERAGE = [
+  ['Access & security', 'الصلاحيات والأمان', 694],
+  ['Accounting & ZATCA', 'المحاسبة وزاتكا', 312],
+  ['Inventory & warehouses', 'المخزون والمستودعات', 241],
+  ['HR & expenses', 'الموارد البشرية والنفقات', 179],
+  ['Sales', 'المبيعات', 164],
+  ['Purchase', 'المشتريات', 146],
+  ['Point of Sale', 'نقاط البيع', 88],
+  ['Reports & printing', 'التقارير والطباعة', 71],
+  ['Manufacturing & PLM', 'التصنيع وPLM', 63],
+  ['CRM', 'إدارة العملاء', 56],
+  ['Quality', 'الجودة', 26]
 ];
 
 const W = (area, mod, en, ar, how, how_ar, tech) => ({ area, mod, en, ar, how, how_ar, tech });
@@ -118,6 +136,42 @@ export const ODOO_WORK = [
   W('hr', 'fleet.vehicle', 'Vehicle document expiry alerts', 'تنبيهات انتهاء مستندات السيارات',
     'Alerts before vehicle documents expire, so renewals are planned instead of discovered late.',
     'تنبيهات قبل انتهاء مستندات السيارات، فيُخطَّط للتجديد بدل اكتشافه متأخرًا.', 'ir.cron · activities'),
+  W('accounting', 'account.move', 'E-invoicing outage traced to DNS', 'توقف الفوترة الإلكترونية بسبب DNS',
+    'B2B invoices stopped clearing because the production server could not reach ZATCA. Traced it to name resolution, not Odoo, and got invoices flowing again.',
+    'توقفت فواتير B2B عن الاعتماد لأن خادم الإنتاج لا يصل إلى زاتكا. تتبّعت السبب إلى حل الأسماء (DNS) لا إلى أودو، وعادت الفواتير للعمل.', 'ZATCA · DNS · server logs'),
+  W('accounting', 'sale.order', 'Returns that reopened invoicing', 'مرتجعات أعادت أوامر البيع للفوترة',
+    'After customer returns, fully invoiced sales orders went back to “to invoice”. Found how the returned quantities fed the invoice status and fixed it.',
+    'بعد مرتجعات العملاء رجعت أوامر بيع مفوترة بالكامل إلى «بانتظار الفوترة». وجدت كيف تؤثر الكميات المرتجعة على حالة الفوترة وأصلحتها.', 'invoice_status · stock returns'),
+  W('pos', 'pos.order', 'Refunds for products sold by length', 'مرتجعات المنتجات المباعة بالطول',
+    'Refunding old POS orders gave the wrong amount for products sold by the roll. Fixed the unit handling so refunds match what was paid.',
+    'إرجاع طلبات نقطة بيع قديمة كان يعطي مبلغًا خاطئًا للمنتجات المباعة باللفة. أصلحت التعامل مع الوحدات فأصبح المرتجع مطابقًا لما دُفع.', 'pos.order · UoM · refunds'),
+  W('pos', 'pos.session', 'Branch sessions that would not open or close', 'جلسات فروع لا تُفتح ولا تُغلق',
+    'Recurring opening and closing failures at branch tills, from cash differences to missing users on the register. Each one fixed and the cause removed.',
+    'أعطال متكررة في فتح وإغلاق جلسات كاشير الفروع، من فروقات النقدية إلى مستخدمين غير ظاهرين على نقطة البيع. كل حالة حُلّت وأُزيل سببها.', 'pos.session · pos.config'),
+  W('inventory', 'stock.picking', 'Concurrent validations failing', 'تعارض عند تصديق التحويلات',
+    'Validating returns from the warehouse station failed with a database serialization error when several users worked at once. Removed the conflict.',
+    'تصديق المرتجعات من محطة المستودع كان يفشل بخطأ تعارض في قاعدة البيانات عند عمل أكثر من مستخدم معًا. أزلت سبب التعارض.', 'SerializationFailure · PostgreSQL'),
+  W('inventory', 'stock.quant', 'Negative stock at a factory warehouse', 'مخزون سالب في مستودع مصنع',
+    'Items showed negative quantities at a factory warehouse. Traced each one back to the transfer and source location that caused it, and corrected the flow.',
+    'ظهرت أصناف بكميات سالبة في مستودع مصنع. تتبّعت كل صنف إلى التحويل والموقع المصدر المسبّب، وصحّحت المسار.', 'stock.quant · stock.move'),
+  W('inventory', 'stock.picking', 'Pickings without a backorder', 'تحويلات بلا طلب متأخر',
+    'Validating a picking with missing stock closed it without creating a backorder, so the rest was silently lost. Fixed so the remainder stays open.',
+    'تصديق تحويل بكمية ناقصة كان يغلقه دون إنشاء طلب متأخر، فيضيع الباقي بصمت. أصلحته فبقي الباقي مفتوحًا.', 'backorder · stock.picking'),
+  W('mrp', 'mrp.eco', 'Duplicate BOM versions from parallel ECOs', 'نسخ BOM مكررة من تعديلات هندسية متوازية',
+    'Two engineering change orders on the same product could create two BOMs with the same version. Added a guard so each version exists once.',
+    'أمرا تغيير هندسي على المنتج نفسه كانا ينشئان قائمتي مواد بالإصدار نفسه. أضفت حماية فأصبح لكل إصدار نسخة واحدة.', 'PLM · mrp.bom · constraint'),
+  W('mrp', 'mrp.eco', 'ECO “Apply changes” blocked by a rule', 'زر «تطبيق التغييرات» محجوب بقاعدة',
+    'Applying engineering changes failed with an access error from a record rule written for another purpose. Narrowed the rule so both work.',
+    'تطبيق التغييرات الهندسية كان يفشل بخطأ صلاحية من قاعدة سجلات مكتوبة لغرض آخر. ضيّقت القاعدة فعمل الاثنان.', 'ir.rule · PLM'),
+  W('sales', 'sale.order', 'Order confirmation blocked at the factory', 'تأكيد أوامر البيع متوقف في المصنع',
+    'A “personal orders” rule stopped the factory from confirming sales orders, halting production. Fixed the rule without opening other users’ orders.',
+    'قاعدة «أوامري الشخصية» منعت المصنع من تأكيد أوامر البيع فتوقف الإنتاج. أصلحت القاعدة دون فتح أوامر المستخدمين الآخرين.', 'ir.rule · sale.order'),
+  W('sales', 'crm.lead', 'CRM access for the whole sales team', 'صلاحيات إدارة العملاء لفريق المبيعات',
+    'Salespeople across branches could not open or create opportunities. Set up CRM access by role so each sees his own pipeline.',
+    'لم يستطع مندوبو الفروع فتح الفرص أو إنشاءها. ضبطت صلاحيات إدارة العملاء حسب الدور فيرى كل مندوب فرصه.', 'crm.lead · res.groups'),
+  W('accounting', 'account.report', 'Reports that would not export', 'تقارير لا تُصدَّر',
+    'Inventory and partner ledger reports failed to export or print for some companies. Fixed the access and the report setup behind them.',
+    'تقارير المخزون ودفتر أستاذ الشركاء كانت تفشل في التصدير أو الطباعة لبعض الشركات. أصلحت الصلاحيات وإعداد التقارير.', 'account.report · export'),
 ];
 
 // Case studies: the longer story behind a few deliveries. Every fact here is
