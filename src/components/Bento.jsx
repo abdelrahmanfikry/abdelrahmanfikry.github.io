@@ -28,7 +28,7 @@ export default function Bento({ id, label, kicker, site }) {
           {site.stats.map(s => (
             <div key={s.label + s.value} className="flex flex-col gap-1">
               <dt className="order-2 text-sm text-muted">{tx(s, 'label')}</dt>
-              <dd className="order-1 text-4xl font-semibold tracking-tight text-fg">{s.value}</dd>
+              <dd className="order-1 text-4xl font-semibold tracking-tight text-fg"><bdi dir="ltr" className="whitespace-nowrap">{s.value}</bdi></dd>
             </div>
           ))}
         </dl>
