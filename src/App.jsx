@@ -12,9 +12,12 @@ import Contact from './components/Contact.jsx';
 import OdooDemo from './components/OdooDemo.jsx';
 import GitHub from './components/GitHub.jsx';
 import OdooWork from './components/OdooWork.jsx';
+import CaseStudies from './components/CaseStudies.jsx';
+import Aside from './components/Aside.jsx';
+import Palette from './components/Palette.jsx';
 import { LangContext, useT } from './lib/i18n.jsx';
 
-const BLOCKS = { bento: Bento, odoo: OdooDemo, odoowork: OdooWork, github: GitHub, infra: Infra, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
+const BLOCKS = { bento: Bento, odoo: OdooDemo, odoowork: OdooWork, cases: CaseStudies, github: GitHub, infra: Infra, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
 
 // Motion enhancements. Nothing is hidden by default, so the page reads with
 // JavaScript off; with reduced motion asked for, only the pointer light stays.
@@ -25,6 +28,7 @@ function useReveal(ready) {
     const move = e => {
       const c = e.target.closest && e.target.closest('.card');
       if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }
+      document.documentElement.style.setProperty('--gx', e.clientX + 'px'); document.documentElement.style.setProperty('--gy', e.clientY + 'px');
       const h = document.getElementById('top');
       if (h && e.clientY < h.offsetHeight) { h.style.setProperty('--px', e.clientX + 'px'); h.style.setProperty('--py', e.clientY + scrollY + 'px'); }
     };
@@ -62,7 +66,15 @@ function useReveal(ready) {
 function normalize(s) {
   const have = new Set(s.sections.map(x => x.key));
   const extra = DEFAULT_SITE.sections.filter(x => !have.has(x.key));
-  return extra.length ? { ...s, sections: [...s.sections, ...extra] } : s;
+  if (!extra.length) return s;
+  // A new section goes right after the one it follows in the defaults.
+  const out = [...s.sections];
+  extra.forEach(x => {
+    const prev = DEFAULT_SITE.sections[DEFAULT_SITE.sections.indexOf(x) - 1];
+    const at = prev ? out.findIndex(y => y.key === prev.key) : -1;
+    out.splice(at + 1, 0, x);
+  });
+  return { ...s, sections: out };
 }
 
 export default function App() {
@@ -100,18 +112,26 @@ export default function App() {
 
 function Page({ site, sections, visible }) {
   const { t, tx } = useT();
+  const [search, setSearch] = useState(false);
   return (
     <>
+      <div className="spot" aria-hidden="true" />
+      <Palette open={search} setOpen={setSearch} site={site} sections={sections} projects={visible} />
       <a href="#main" className="btn-primary sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1 focus:z-50">{t('skip')}</a>
-      <Nav site={site} sections={sections} />
-      <main id="main">
-        <Hero site={site} />
-        {sections.map((s, i) => { const B = BLOCKS[s.key]; return <B key={s.key} id={s.key} label={tx(s, 'label')} kicker={String(i + 1).padStart(2, '0')} site={site} projects={visible} />; })}
-      </main>
-      <footer className="page flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-muted">
-        <span>© 2026 {tx(site.profile, 'name')}</span>
-        {DEMO && <span className="font-mono text-xs">{t('demoNote')}</span>}
-      </footer>
+      <Nav site={site} sections={sections} onSearch={() => setSearch(true)} />
+      <div className="lg:mx-auto lg:flex lg:max-w-shell lg:gap-10 lg:px-6">
+        <Aside site={site} sections={sections} onSearch={() => setSearch(true)} />
+        <div className="min-w-0 lg:flex-1">
+          <main id="main">
+            <Hero site={site} />
+            {sections.map((s, i) => { const B = BLOCKS[s.key]; return <B key={s.key} id={s.key} label={tx(s, 'label')} kicker={String(i + 1).padStart(2, '0')} site={site} projects={visible} />; })}
+          </main>
+          <footer className="page flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-muted lg:max-w-none lg:px-0">
+            <span>© 2026 {tx(site.profile, 'name')}</span>
+            {DEMO && <span className="font-mono text-xs">{t('demoNote')}</span>}
+          </footer>
+        </div>
+      </div>
     </>
   );
 }
