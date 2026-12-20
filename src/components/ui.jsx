@@ -7,9 +7,13 @@ import { useT } from '../lib/i18n.jsx';
 export const asset = p => (p ? `${import.meta.env.BASE_URL}${p.replace(/^\.?\//, '')}` : '');
 
 // Images uploaded from the dashboard are stored by id; resolve them after mount.
+// Files shipped with the site (work/…) resolve straight away, so they are in
+// the prerendered HTML; uploads from the dashboard are looked up by id.
+const isFile = id => /^(https?:|data:)/.test(id || '') || /^work\//.test(id || '');
+const fileUrl = id => (/^work\//.test(id) ? asset(id) : id);
 export function useImage(id) {
-  const [u, setU] = useState(/^(https?:|data:)/.test(id || '') ? id : '');
-  useEffect(() => { if (id) getImage(id).then(setU); else setU(''); }, [id]);
+  const [u, setU] = useState(isFile(id) ? fileUrl(id) : '');
+  useEffect(() => { if (!id) setU(''); else if (isFile(id)) setU(fileUrl(id)); else getImage(id).then(setU); }, [id]);
   return u;
 }
 
@@ -43,7 +47,9 @@ const P = {
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 1 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z',
-  chevron: 'm6 9 6 6 6-6'
+  chevron: 'm6 9 6 6 6-6',
+  code: 'm16 18 6-6-6-6M8 6l-6 6 6 6',
+  globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'
 };
 export function Icon({ name, size = 16, className = '' }) {
   return (

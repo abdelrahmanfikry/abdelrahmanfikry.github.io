@@ -3,6 +3,7 @@ import { trackVisit } from '../lib/store.js';
 import { Section, Icon, useImage } from './ui.jsx';
 import { useT } from '../lib/i18n.jsx';
 
+const host = u => { try { return new URL(u).host + new URL(u).pathname.replace(/\/$/, ''); } catch { return u; } };
 const tags = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
 // Static flow diagram drawn from the project's tags when no image is uploaded.
@@ -22,10 +23,11 @@ function Flow({ items, kind }) {
   );
 }
 
-function Visual({ p }) {
+function Visual({ p, fill = false }) {
   const img = useImage(p.image);
-  return img
-    ? <img src={img} width="1600" height="900" alt="" loading="lazy" decoding="async" className="block aspect-video h-auto w-full object-cover" />
+  const [broken, setBroken] = useState(false);
+  return img && !broken
+    ? <img src={img} width="1280" height="720" alt="" onError={() => setBroken(true)} loading="lazy" decoding="async" className={`block aspect-video h-auto w-full object-cover object-top transition group-hover:scale-105 ${fill ? 'md:aspect-auto md:h-full' : ''}`} />
     : <Flow items={tags(p.tags)} kind={p.kind} />;
 }
 
@@ -36,11 +38,12 @@ function Card({ p, i, onOpen }) {
     <li className={`reveal ${big ? 'md:col-span-2' : ''}`}>
       <button type="button" onClick={e => onOpen(p, e.currentTarget)} aria-haspopup="dialog"
         className={`card group flex h-full w-full flex-col overflow-hidden text-start transition hover:-translate-y-px hover:border-muted ${big ? 'md:flex-row' : ''}`}>
-        <span className={`block shrink-0 border-b border-line bg-ink-950 ${big ? 'md:w-1/2 md:border-b-0 md:border-e' : ''}`}><Visual p={p} /></span>
+        <span className={`block shrink-0 overflow-hidden border-b border-line bg-ink-950 ${big ? 'md:w-1/2 md:border-b-0 md:border-e' : ''}`}><Visual p={p} fill={big} /></span>
         <span className={`flex flex-1 flex-col gap-2 p-3 ${big ? 'md:justify-center md:p-5' : ''}`}>
           <span className="eyebrow">{lang === 'ar' ? 'دراسة حالة' : 'Case study'} {String(i + 1).padStart(2, '0')}</span>
           <span className={`block font-semibold tracking-tight text-fg ${big ? 'text-3xl' : 'text-2xl'}`}>{tx(p, 'title')}</span>
           <span className="block max-w-measure text-base text-muted">{tx(p, 'desc')}</span>
+          {p.link && <span dir="ltr" className="flex items-center gap-1 self-start font-mono text-xs text-muted"><span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />{host(p.link)}</span>}
           {p.metric && <span className="text-base text-fg"><span className="font-semibold">{tx(p, 'metric')}</span> <span className="text-muted">{tx(p, 'metricLabel')}</span></span>}
           <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-fg underline decoration-line underline-offset-4 group-hover:decoration-fg">
             {lang === 'ar' ? 'اقرأ دراسة الحالة' : 'Read the case study'}<Icon name="right" className="transition group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
@@ -80,7 +83,10 @@ function Modal({ p, onClose }) {
           <div className="card p-3"><dt className="eyebrow">{t('approach')}</dt><dd className="mt-1 text-base">{tx(p, 'approach')}</dd></div>
           <div className="card border-accent p-3"><dt className="eyebrow">{t('result')}</dt><dd className="mt-1 text-3xl font-semibold">{tx(p, 'metric')}</dd><dd className="text-base text-muted">{tx(p, 'metricLabel')}</dd></div>
         </dl>
-        {p.link && <a href={p.link} target="_blank" rel="noopener" className="btn-ghost self-start">{t('visit')}<Icon name="arrow" /></a>}
+        <div className="flex flex-wrap gap-1">
+          {p.link && <a href={p.link} target="_blank" rel="noopener" className="btn-primary"><Icon name="globe" />{lang === 'ar' ? 'افتح الموقع' : 'Open live site'}<Icon name="arrow" /></a>}
+          {p.repo && <a href={p.repo} target="_blank" rel="noopener" className="btn-ghost"><Icon name="code" />{lang === 'ar' ? 'الكود على GitHub' : 'Code on GitHub'}</a>}
+        </div>
       </div>
     </dialog>
   );
@@ -89,11 +95,25 @@ function Modal({ p, onClose }) {
 export default function Projects({ id, label, kicker, projects }) {
   const { lang } = useT();
   const [open, setOpen] = useState(null);
+  const [kind, setKind] = useState('all');
+  const kinds = [['all', lang === 'ar' ? 'الكل' : 'All'], ['web', lang === 'ar' ? 'مواقع وتطبيقات' : 'Sites & apps'], ['odoo', lang === 'ar' ? 'موديولات أودو' : 'Odoo modules']]
+    .filter(([k]) => k === 'all' || projects.some(p => (p.kind || 'web') === k));
+  const shown = kind === 'all' ? projects : projects.filter(p => (p.kind || 'web') === kind);
   const opener = useRef(null);
   return (
-    <Section id={id} label={label} kicker={kicker} band intro={lang === 'ar' ? 'افتح أي بطاقة لترى المشكلة والحل والنتيجة.' : 'Open any card for the problem, the approach and the result.'}>
+    <Section id={id} label={label} kicker={kicker} band intro={lang === 'ar' ? 'شغل حقيقي ومنشور الآن. افتح أي بطاقة لترى القصة والموقع الحي والكود.' : 'Real work, live right now. Open any card for the story, the live site and the code.'}>
+      {kinds.length > 2 && (
+        <div role="group" aria-label={lang === 'ar' ? 'تصفية' : 'Filter'} className="mb-3 flex flex-wrap gap-1">
+          {kinds.map(([k, l]) => (
+            <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}
+              className={`btn border px-2 ${kind === k ? 'border-fg text-fg' : 'border-line text-muted hover:border-muted hover:text-fg'}`}>
+              {kind === k && <Icon name="check" />}{l}<span className="font-mono text-xs text-muted">{k === 'all' ? projects.length : projects.filter(p => (p.kind || 'web') === k).length}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <ul className="grid gap-2 md:grid-cols-2">
-        {projects.map((p, i) => <Card key={p.id} p={p} i={i} onOpen={(x, el) => { opener.current = el; setOpen(x); }} />)}
+        {shown.map((p, i) => <Card key={p.id} p={p} i={i} onOpen={(x, el) => { opener.current = el; setOpen(x); }} />)}
       </ul>
       {open && <Modal p={open} onClose={() => { setOpen(null); opener.current?.focus(); }} />}
     </Section>
