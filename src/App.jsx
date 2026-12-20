@@ -11,9 +11,10 @@ import Experience from './components/Experience.jsx';
 import Contact from './components/Contact.jsx';
 import OdooDemo from './components/OdooDemo.jsx';
 import GitHub from './components/GitHub.jsx';
+import OdooWork from './components/OdooWork.jsx';
 import { LangContext, useT } from './lib/i18n.jsx';
 
-const BLOCKS = { bento: Bento, odoo: OdooDemo, github: GitHub, infra: Infra, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
+const BLOCKS = { bento: Bento, odoo: OdooDemo, odoowork: OdooWork, github: GitHub, infra: Infra, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
 
 // Reveal enhancement: only elements below the fold, never hidden by default.
 function useReveal(ready) {
