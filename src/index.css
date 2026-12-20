@@ -36,10 +36,72 @@
 /* Reveal is an enhancement only. Nothing is hidden by default: an element below
    the fold plays a short rise when it first scrolls in, and only when the user
    has not asked for reduced motion. With JavaScript off, nothing ever hides. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal.is-in { animation: rise 200ms cubic-bezier(0, 0, 0.2, 1) both; }
+
+
+/* ---------- Motion layer ---------- */
+/* Hero backdrop: a faint grid that fades at the edges, two slow glows, and a
+   spotlight that follows the pointer (--px/--py set from JS). */
+.hero-bg { position: absolute; inset: 0; z-index: -20; overflow: hidden; }
+.hero-bg::before {
+  content: ''; position: absolute; inset: -1px;
+  background-image: linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  animation: grid-pan 24s linear infinite;
 }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(420px circle at var(--px, 70%) var(--py, 30%), rgb(76 183 130 / 0.14), transparent 70%);
+  transition: background 120ms linear;
+}
+.glow { position: absolute; width: 520px; height: 520px; border-radius: 9999px; filter: blur(90px); opacity: 0.35; }
+.glow-a { background: #4CB782; top: -160px; inset-inline-end: -120px; animation: drift-a 18s ease-in-out infinite alternate; }
+.glow-b { background: #3B6FD8; bottom: -220px; inset-inline-start: -160px; opacity: 0.22; animation: drift-b 22s ease-in-out infinite alternate; }
+@keyframes grid-pan { to { background-position: 56px 56px; } }
+@keyframes drift-a { to { transform: translate(-120px, 140px) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(160px, -100px) scale(1.2); } }
+
+/* Headline: a slow light passes across the accent words. */
+.shine {
+  background: linear-gradient(100deg, #F4F4F5 20%, #4CB782 40%, #9BE7C0 50%, #4CB782 60%, #F4F4F5 80%);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 7s ease-in-out infinite;
+}
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Hero entrance: each line rises in turn. */
+.enter { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.enter-1 { animation-delay: 60ms; } .enter-2 { animation-delay: 160ms; } .enter-3 { animation-delay: 260ms; }
+.enter-4 { animation-delay: 360ms; } .enter-5 { animation-delay: 460ms; }
+
+/* Typed module line. */
+.caret { display: inline-block; width: 8px; height: 1.1em; background: #4CB782; vertical-align: -2px; margin-inline-start: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Tech strip under the hero. */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+[dir='rtl'] .marquee-track { animation-name: marquee-rtl; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee-rtl { to { transform: translateX(50%); } }
+
+/* Cards: a soft light follows the pointer, and the edge lights up. */
+.card { position: relative; transition: transform 200ms, border-color 200ms; }
+.card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 200ms;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(76 183 130 / 0.10), transparent 60%);
+}
+.card:hover::before { opacity: 1; }
+.card:hover { border-color: rgb(76 183 130 / 0.35); }
+li.card:hover, .lift:hover { transform: translateY(-4px); }
+
+/* Longer, staggered reveal (delay set from JS per sibling). */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-in { animation: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; scroll-behavior: auto !important; }

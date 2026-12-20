@@ -16,15 +16,42 @@ import { LangContext, useT } from './lib/i18n.jsx';
 
 const BLOCKS = { bento: Bento, odoo: OdooDemo, odoowork: OdooWork, github: GitHub, infra: Infra, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
 
-// Reveal enhancement: only elements below the fold, never hidden by default.
+// Motion enhancements. Nothing is hidden by default, so the page reads with
+// JavaScript off; with reduced motion asked for, only the pointer light stays.
 function useReveal(ready) {
   useEffect(() => {
-    if (!ready || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (!ready) return;
+    // Pointer light on cards and in the hero.
+    const move = e => {
+      const c = e.target.closest && e.target.closest('.card');
+      if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }
+      const h = document.getElementById('top');
+      if (h && e.clientY < h.offsetHeight) { h.style.setProperty('--px', e.clientX + 'px'); h.style.setProperty('--py', e.clientY + scrollY + 'px'); }
+    };
+    addEventListener('pointermove', move, { passive: true });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return () => removeEventListener('pointermove', move);
+
+    // Count numbers up from zero the first time they scroll in.
+    const count = el => {
+      const raw = el.textContent.trim(), m = raw.match(/^([\d,]+)(.*)$/);
+      if (!m) return;
+      const end = +m[1].replace(/,/g, ''), comma = m[1].includes(','), t0 = performance.now(), dur = 1400;
+      const fmt = n => comma ? n.toLocaleString('en-US') : String(n);
+      const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(end * e)) + m[2]; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      const el = e.target; io.unobserve(el);
+      if (el.tagName === 'DD') count(el); else el.classList.add('is-in');
     }), { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) io.observe(el); });
-    return () => io.disconnect();
+    document.querySelectorAll('.reveal').forEach(el => {
+      const sib = [...el.parentElement.children].filter(x => x.classList.contains('reveal'));
+      el.style.setProperty('--d', Math.min(sib.indexOf(el), 8) * 70 + 'ms');
+      if (el.getBoundingClientRect().top > innerHeight) io.observe(el);
+    });
+    document.querySelectorAll('dd').forEach(el => io.observe(el));
+    return () => { io.disconnect(); removeEventListener('pointermove', move); };
   }, [ready]);
 }
 
