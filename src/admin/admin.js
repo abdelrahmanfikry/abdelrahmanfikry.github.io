@@ -1,10 +1,11 @@
 import './admin.css';
 import * as S from '../lib/store.js';
+import { DEFAULT_SITE } from '../lib/defaults.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); };
-const SECTION_NAMES = { bento: 'نبذة (Bento)', infra: 'داشبورد البنية Live', projects: 'المشاريع', terminal: 'التيرمينال', experience: 'الخبرة', contact: 'التواصل' };
+const SECTION_NAMES = { bento: 'نبذة (Bento)', odoo: 'ديمو أودو الحي', github: 'إحصائيات GitHub الحية', infra: 'خط النشر (Pipeline)', projects: 'المشاريع', terminal: 'التيرمينال', experience: 'الخبرة', contact: 'التواصل' };
 
 let SITE, PROJECTS, MSGS = [], TAB = 'overview', DIRTY = false;
 window.addEventListener('beforeunload', e => { if (DIRTY) { e.preventDefault(); e.returnValue = ''; } });
@@ -30,6 +31,8 @@ function loginView() {
 
 async function load() {
   [SITE, PROJECTS, MSGS] = await Promise.all([S.getSite(), S.getProjects(), S.getMessages().catch(() => [])]);
+  const have = new Set(SITE.sections.map(x => x.key));
+  DEFAULT_SITE.sections.forEach(x => { if (!have.has(x.key)) SITE.sections.push(structuredClone(x)); });
 }
 
 function shell() {
@@ -74,21 +77,24 @@ const VIEWS = {
   profile() {
     const p = SITE.profile;
     const f = (k, l, type = 'text') => `<label>${l}<input type="${type}" data-k="${k}" value="${esc(p[k])}"></label>`;
+    const fa = (k, l) => `<label>${l} <span class="muted">(عربي)</span><input type="text" dir="rtl" data-k="${k}_ar" value="${esc(p[k + '_ar'])}"></label>`;
+    const ta = (k, l) => `<div class="grid"><label>${l} <span class="muted">(English)</span><textarea rows="3" dir="ltr" data-k="${k}">${esc(p[k])}</textarea></label><label>${l} <span class="muted">(عربي)</span><textarea rows="3" dir="rtl" data-k="${k}_ar">${esc(p[k + '_ar'])}</textarea></label></div>`;
     $('#main').innerHTML = `${bar('البيانات الشخصية')}
     <div class="card"><h3>الصورة</h3><div class="row"><img class="photo" id="ph" alt="">
       <div class="row"><label class="btn" style="display:inline-flex;align-items:center">رفع صورة<input type="file" accept="image/*" id="phf" hidden></label><button class="btn danger" id="phx">حذف</button></div></div></div>
-    <div class="card"><h3>التعريف</h3><div class="grid">${f('name', 'الاسم')}${f('title', 'المسمى الوظيفي')}${f('location', 'المكان')}</div>
-      <label>العنوان الرئيسي<input type="text" data-k="headline" value="${esc(p.headline)}"></label>
-      <label>نبذة<textarea rows="3" data-k="bio">${esc(p.bio)}</textarea></label>
+    <div class="card"><h3>التعريف</h3><p class="muted" style="margin:0">كل خانة ليها نسخة عربي، والزائر يبدّل اللغة من الموقع. لو العربي فاضي بيظهر الإنجليزي.</p>
+      <div class="grid">${f('name', 'الاسم')}${fa('name', 'الاسم')}${f('title', 'المسمى الوظيفي')}${fa('title', 'المسمى الوظيفي')}${f('location', 'المكان')}${fa('location', 'المكان')}${f('now', 'شغال على إيه دلوقتي')}${fa('now', 'شغال على إيه دلوقتي')}</div>
+      ${ta('headline', 'العنوان الرئيسي')}${ta('bio', 'نبذة')}
       <div class="row"><label class="inline"><input type="checkbox" data-k="available" ${p.available ? 'checked' : ''}>متاح لفرص جديدة</label></div>
-      ${f('availableText', 'نص "متاح"')}</div>
+      <div class="grid">${f('availableText', 'نص "متاح"')}${fa('availableText', 'نص "متاح"')}</div></div>
     <div class="card"><h3>التواصل والروابط</h3><div class="grid">${f('email', 'البريد', 'email')}${f('phone', 'الموبايل')}${f('whatsapp', 'واتساب (بالكود الدولي)')}${f('github', 'GitHub', 'url')}${f('linkedin', 'LinkedIn', 'url')}</div>
       <div class="row" id="cvrow"></div>
-      <label>عنوان قسم التواصل<input type="text" id="ct" value="${esc(SITE.contactTitle)}"></label></div>`;
+      <div class="grid"><label>عنوان قسم التواصل<input type="text" id="ct" value="${esc(SITE.contactTitle)}"></label><label>عنوان قسم التواصل (عربي)<input type="text" dir="rtl" id="cta" value="${esc(SITE.contactTitle_ar)}"></label></div></div>`;
     S.getImage(p.photo).then(u => { if (u) $('#ph').src = u; });
     const m = $('#main'); track(m);
     m.querySelectorAll('[data-k]').forEach(i => i.oninput = i.onchange = () => { p[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.value; });
     $('#ct').oninput = e => SITE.contactTitle = e.target.value;
+    $('#cta').oninput = e => SITE.contactTitle_ar = e.target.value;
     $('#phf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; toast('بيرفع…'); const d = await S.shrinkImage(fl, 900); p.photo = await S.putImage(d); $('#ph').src = d; DIRTY = true; toast('اترفعت — اضغط حفظ'); };
     const cvRow = () => { $('#cvrow').innerHTML = [['cv','PDF','application/pdf'],['cvDocx','Word','.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document']].map(([k,l,a]) => `<label class="btn" style="display:inline-flex;align-items:center">${p[k] ? 'تم: ' : ''}السيرة الذاتية ${l}<input type="file" accept="${a}" data-cv="${k}" hidden></label>${p[k] ? `<button class="btn sm danger" data-cvx="${k}">حذف ${l}</button>` : ''}`).join('');
       document.querySelectorAll('[data-cv]').forEach(i => i.onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { toast('بيرفع…'); p[i.dataset.cv] = await S.putImage(await S.readFile(fl)); DIRTY = true; toast('اترفع — اضغط حفظ'); cvRow(); } catch (err) { toast(err.message); } });
@@ -106,7 +112,7 @@ const VIEWS = {
       <div class="row"><button class="btn sm" data-up="${i}" aria-label="لفوق" ${i ? '' : 'disabled'}>↑</button><button class="btn sm" data-dn="${i}" aria-label="لتحت" ${i < PROJECTS.length - 1 ? '' : 'disabled'}>↓</button>
       <button class="btn sm" data-ed="${i}">تعديل</button><button class="btn sm danger" data-del="${i}">حذف</button></div></div>`).join('') || '<p class="muted">مفيش مشاريع</p>';
     pl.querySelectorAll('img[data-img]').forEach(async im => { const u = await S.getImage(im.dataset.img); if (u) im.src = u; });
-    $('#add').onclick = () => editProject({ title: '', tags: '', desc: '', problem: '', approach: '', metric: '', metricLabel: '', image: '', link: '', visible: true, featured: false, order: PROJECTS.length + 1 });
+    $('#add').onclick = () => editProject({ kind: 'odoo', title: '', tags: '', desc: '', problem: '', approach: '', metric: '', metricLabel: '', image: '', link: '', visible: true, featured: false, order: PROJECTS.length + 1 });
     pl.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => editProject(structuredClone(PROJECTS[+b.dataset.ed])));
     pl.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const p = PROJECTS[+b.dataset.del]; if (!confirm(`حذف "${p.title}"؟`)) return; await S.deleteProject(p.id); PROJECTS = await S.getProjects(); toast('اتحذف'); VIEWS.projects(); });
     const move = async (i, d) => { const a = PROJECTS[i], b = PROJECTS[i + d]; [a.order, b.order] = [i + d + 1, i + 1]; await Promise.all([S.saveProject(a), S.saveProject(b)]); PROJECTS = await S.getProjects(); VIEWS.projects(); };
@@ -119,15 +125,16 @@ const VIEWS = {
     $('#main').innerHTML = `${bar('الأقسام والمحتوى')}
     <div class="card"><h3>ترتيب الأقسام وظهورها</h3><div style="display:flex;flex-direction:column;gap:8px">${SITE.sections.map((s, i) => `<div class="item">
       <label class="inline"><input type="checkbox" data-vis="${i}" ${s.visible ? 'checked' : ''}>${SECTION_NAMES[s.key]}</label>
-      <div class="t"><input type="text" aria-label="عنوان القسم في الموقع" data-lbl="${i}" value="${esc(s.label)}"></div>
+      <div class="t" style="display:flex;gap:8px"><input type="text" aria-label="عنوان القسم بالإنجليزي" data-lbl="${i}" value="${esc(s.label)}"><input type="text" dir="rtl" aria-label="عنوان القسم بالعربي" data-lbla="${i}" value="${esc(s.label_ar)}"></div>
       <div class="row"><button class="btn sm" data-su="${i}" aria-label="لفوق" ${i ? '' : 'disabled'}>↑</button><button class="btn sm" data-sd="${i}" aria-label="لتحت" ${i < SITE.sections.length - 1 ? '' : 'disabled'}>↓</button></div></div>`).join('')}</div></div>
-    ${listEditor('stats', [['value', 'الرقم'], ['label', 'الوصف']], 'الأرقام')}
-    ${listEditor('experience', [['role', 'المسمى'], ['company', 'الشركة'], ['from', 'من'], ['to', 'إلى'], ['note', 'ملاحظة']], 'الخبرة')}
+    ${listEditor('stats', [['value', 'الرقم'], ['label', 'الوصف'], ['label_ar', 'الوصف (عربي)']], 'الأرقام')}
+    ${listEditor('experience', [['role', 'المسمى'], ['role_ar', 'المسمى (عربي)'], ['company', 'الشركة'], ['company_ar', 'الشركة (عربي)'], ['from', 'من'], ['to', 'إلى'], ['to_ar', 'إلى (عربي)'], ['note', 'ملاحظة'], ['note_ar', 'ملاحظة (عربي)']], 'الخبرة')}
     ${listEditor('skills', [['', 'مهارة']], 'المهارات')}
     ${listEditor('certs', [['', 'شهادة']], 'الشهادات')}`;
     const m = $('#main'); track(m);
     m.querySelectorAll('[data-vis]').forEach(c => c.onchange = () => { SITE.sections[+c.dataset.vis].visible = c.checked; DIRTY = true; });
     m.querySelectorAll('[data-lbl]').forEach(c => c.oninput = () => SITE.sections[+c.dataset.lbl].label = c.value);
+    m.querySelectorAll('[data-lbla]').forEach(c => c.oninput = () => SITE.sections[+c.dataset.lbla].label_ar = c.value);
     const mv = (i, d) => { const a = SITE.sections; [a[i], a[i + d]] = [a[i + d], a[i]]; DIRTY = true; VIEWS.sections(); };
     m.querySelectorAll('[data-su]').forEach(b => b.onclick = () => mv(+b.dataset.su, -1));
     m.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => mv(+b.dataset.sd, 1));
@@ -145,7 +152,7 @@ const VIEWS = {
     $('#main').innerHTML = `${bar('الشكل والألوان')}
     <div class="card"><h3>لون التمييز</h3><p class="muted" style="margin:0">بيتطبّق على الأزرار والـ3D والداشبورد والتيرمينال.</p>
       <div class="row"><input type="color" id="ac" value="${esc(t.accent)}" aria-label="لون مخصص">${['#4ade80', '#38bdf8', '#a78bfa', '#fb923c', '#f472b6', '#facc15'].map(c => `<button class="btn sm" data-c="${c}" style="background:${c};width:42px;${t.accent === c ? 'outline:3px solid #111;outline-offset:2px' : ''}" aria-label="${c}"></button>`).join('')}</div></div>
-    <div class="card"><h3>لغة الموقع</h3><select id="lg" style="max-width:240px"><option value="en" ${t.lang !== 'ar' ? 'selected' : ''}>English</option><option value="ar" ${t.lang === 'ar' ? 'selected' : ''}>العربية</option></select></div>
+    <div class="card"><h3>اللغة الافتراضية</h3><p class="muted" style="margin:0">الزائر يقدر يبدّل من زرار اللغة في الموقع، واختياره بيتحفظ عنده.</p><select id="lg" style="max-width:240px"><option value="en" ${t.lang !== 'ar' ? 'selected' : ''}>English</option><option value="ar" ${t.lang === 'ar' ? 'selected' : ''}>العربية</option></select></div>
     <div class="row"><button class="btn" id="pv">معاينة الموقع بعد الحفظ ↗</button></div>`;
     const m = $('#main');
     $('#ac').oninput = e => { t.accent = e.target.value; DIRTY = true; };
@@ -170,13 +177,15 @@ async function shellKeep() { MSGS = await S.getMessages(); shell(); }
 function editProject(p) {
   const d = document.createElement('div'); d.className = 'modal';
   const f = (k, l) => `<label>${l}<input type="text" data-k="${k}" value="${esc(p[k])}"></label>`;
+  const fa = (k, l) => `<label>${l} (عربي)<input type="text" dir="rtl" data-k="${k}_ar" value="${esc(p[k + '_ar'])}"></label>`;
+  const ta = (k, l, r = 3) => `<label>${l}<textarea rows="${r}" data-k="${k}">${esc(p[k])}</textarea></label><label>${l} (عربي)<textarea rows="${r}" dir="rtl" data-k="${k}_ar">${esc(p[k + '_ar'])}</textarea></label>`;
   d.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="تعديل مشروع">
     <div class="bar"><h3>${p.id ? 'تعديل مشروع' : 'مشروع جديد'}</h3><button class="btn sm" id="cx" aria-label="إغلاق">×</button></div>
     <div class="row"><img class="thumb" id="pim" alt="" style="width:160px;height:100px"><label class="btn" style="display:inline-flex;align-items:center">صورة المشروع<input type="file" accept="image/*" id="pif" hidden></label><button class="btn danger sm" id="pix">حذف الصورة</button></div>
-    ${f('title', 'اسم المشروع')}${f('tags', 'التقنيات (افصل بفاصلة)')}
-    <label>وصف قصير<textarea rows="2" data-k="desc">${esc(p.desc)}</textarea></label>
-    <div class="grid"><label>التحدي<textarea rows="3" data-k="problem">${esc(p.problem)}</textarea></label><label>الحل<textarea rows="3" data-k="approach">${esc(p.approach)}</textarea></label></div>
-    <div class="grid">${f('metric', 'النتيجة (رقم، مثلًا −70%)')}${f('metricLabel', 'وصف النتيجة')}${f('link', 'رابط (GitHub/Demo)')}</div>
+    <div class="grid">${f('title', 'اسم المشروع')}${fa('title', 'اسم المشروع')}</div>
+    <div class="grid">${f('tags', 'التقنيات (افصل بفاصلة)')}<label>النوع<select data-k="kind">${[['odoo', 'أودو'], ['web', 'موقع / تطبيق'], ['devops', 'DevOps']].map(([v, l]) => `<option value="${v}" ${p.kind === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+    <div class="grid">${ta('desc', 'وصف قصير', 2)}${ta('problem', 'التحدي')}${ta('approach', 'الحل')}</div>
+    <div class="grid">${f('metric', 'النتيجة (رقم، مثلًا −70%)')}${f('metricLabel', 'وصف النتيجة')}${fa('metricLabel', 'وصف النتيجة')}${f('link', 'رابط (GitHub/Demo)')}</div>
     <div class="row"><label class="inline"><input type="checkbox" data-k="visible" ${p.visible !== false ? 'checked' : ''}>ظاهر في الموقع</label><label class="inline"><input type="checkbox" data-k="featured" ${p.featured ? 'checked' : ''}>مميز</label></div>
     <div class="row"><button class="btn primary" id="ps">حفظ المشروع</button><button class="btn" id="pc">إلغاء</button></div></div>`;
   document.body.appendChild(d);
