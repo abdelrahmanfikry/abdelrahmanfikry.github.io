@@ -31,7 +31,7 @@ export default function Palette({ open, setOpen, site, sections, projects }) {
     return [
       ...sections.map(s => ({ g: S.sec, label: tx(s, 'label'), run: () => go(s.key) })),
       ...CASES.map(c => ({ g: S.case, label: ar ? c.ar : c.en, hint: c.mod, run: () => go('cases') })),
-      ...projects.map(x => ({ g: S.proj, label: tx(x, 'title'), run: () => go('projects') })),
+      ...(sections.some(s => s.key === 'projects') ? projects : []).map(x => ({ g: S.proj, label: tx(x, 'title'), run: () => go('projects') })),
       ...(sections.some(s => s.key === 'odoowork') ? ODOO_WORK : []).map(w => ({ g: S.work, label: ar ? w.ar : w.en, hint: w.mod, run: () => go('odoowork') })),
       { g: S.act, label: ar ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic', run: () => { setLang(ar ? 'en' : 'ar'); setOpen(false); } },
       p.github && { g: S.act, label: 'GitHub', hint: p.github.replace('https://', ''), run: () => open_(p.github) },

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Section, Icon } from './ui.jsx';
 import { useT } from '../lib/i18n.jsx';
-import { ODOO_AREAS, ODOO_WORK, ODOO_COUNTS } from '../lib/odoo-work.js';
+import { ODOO_AREAS, ODOO_WORK } from '../lib/odoo-work.js';
 
 // The Odoo catalogue: every card is a real production delivery, shown the way
 // Odoo itself would frame it (model on top, record title, how it was built).
@@ -12,36 +12,26 @@ export default function OdooWork({ id, label, kicker }) {
   const count = a => ODOO_WORK.filter(w => w.area === a).length;
   const shown = area === 'all' ? ODOO_WORK : ODOO_WORK.filter(w => w.area === area);
   const name = a => { const x = ODOO_AREAS.find(z => z[0] === a); return x ? (ar ? x[2] : x[1]) : ''; };
-  const stats = ODOO_COUNTS.map(([v, en, a]) => [v, ar ? a : en]);
 
   return (
-    <Section id={id} label={label} kicker={kicker} band
+    <Section id={id} label={label} kicker={kicker} band title={ar ? 'شغل أودو، بالتفصيل.' : 'Odoo work, in detail.'}
       intro={ar ? 'تنفيذات حقيقية في بيئة إنتاج متعددة الشركات: تجارة وتصنيع وتجزئة، من السعودية والإمارات حتى مصانع الصين. كل بطاقة مشكلة حقيقية وطريقة حلّها.'
         : 'Real deliveries on a multi-company production system: trading, manufacturing and retail, from Saudi Arabia and the UAE to factories in China. Every card is a real problem and how I solved it.'}>
-      <p className="reveal eyebrow mb-1">{ar ? 'من نظام الإنتاج نفسه، بأرقامه الفعلية' : 'Counted from the live system'}</p>
-      <dl className="reveal grid grid-cols-2 gap-3 border-y border-line py-3 md:grid-cols-4">
-        {stats.map(([v, l]) => (
-          <div key={l} className="flex flex-col gap-1">
-            <dt className="order-2 text-sm text-muted">{l}</dt>
-            <dd className="order-1 text-4xl font-semibold tracking-tight text-fg">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="reveal mb-4 mt-1 text-sm text-muted">{ar ? `من أعمال كثيرة، هذه ${ODOO_WORK.length} حالة موثّقة بالتفصيل:` : `Out of all that, ${ODOO_WORK.length} cases written up in detail:`}</p>
+      <p className="reveal mb-4 text-center text-base text-muted">{ar ? `${ODOO_WORK.length} حالة موثّقة من الإنتاج، مقسّمة حسب المجال.` : `${ODOO_WORK.length} production deliveries, grouped by area.`}</p>
 
-      <div role="group" aria-label={ar ? 'المجالات' : 'Areas'} className="mb-3 flex flex-wrap gap-1">
+      <div role="group" aria-label={ar ? 'المجالات' : 'Areas'} className="mb-4 flex flex-wrap justify-center gap-1">
         {[['all', ar ? 'الكل' : 'All', ODOO_WORK.length], ...ODOO_AREAS.map(([k]) => [k, name(k), count(k)])].map(([k, l, n]) => (
           <button key={k} type="button" aria-pressed={area === k} onClick={() => setArea(k)}
-            className={`btn border px-2 ${area === k ? 'border-fg text-fg' : 'border-line text-muted hover:border-muted hover:text-fg'}`}>
-            {area === k && <Icon name="check" />}{l}<span className="font-mono text-xs text-muted">{n}</span>
+            className={`btn px-2 text-sm ${area === k ? 'bg-fg text-white' : 'bg-white text-fg ring-1 ring-line hover:ring-fg'}`}>
+            {area === k && <Icon name="check" />}{l}<span className="text-xs opacity-60">{n}</span>
           </button>
         ))}
       </div>
 
       <ul className="grid gap-2 md:grid-cols-2">
         {shown.map(w => (
-          <li key={w.en} className="reveal card flex flex-col overflow-hidden">
-            <div dir="ltr" className="flex items-center justify-between gap-1 border-b border-line bg-ink-950 px-2 py-1">
+          <li key={w.en} className="reveal card lift flex flex-col overflow-hidden bg-white">
+            <div dir="ltr" className="flex items-center justify-between gap-1 border-b border-line px-3 py-2">
               <span className="truncate font-mono text-xs text-muted">Odoo / <span className="text-fg">{w.mod}</span></span>
             </div>
             <div className="flex flex-1 flex-col gap-2 p-3">
