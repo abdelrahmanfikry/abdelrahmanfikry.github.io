@@ -53,7 +53,7 @@ export const DEFAULT_SITE = {
       note: 'Run a multi-company Odoo 16 and 19 setup for trading, manufacturing and retail. Build custom modules, design access groups and record rules, configure MRP, POS and ZATCA e-invoicing, and handle tickets from users in Arabic, English and Chinese.',
       note_ar: 'أدير نظام أودو 16 و19 متعدد الشركات للتجارة والتصنيع والتجزئة. أبني موديولات مخصصة، وأصمم مجموعات الصلاحيات وقواعد السجلات، وأهيّئ التصنيع ونقاط البيع والفوترة الإلكترونية، وأتابع تذاكر المستخدمين بالعربية والإنجليزية والصينية.' }
   ],
-  skills: ['Odoo 16', 'Odoo 19', 'Python', 'PostgreSQL', 'OWL / JavaScript', 'QWeb', 'XML-RPC / JSON-RPC', 'Access rights & record rules', 'MRP', 'Point of Sale', 'ZATCA e-invoicing', 'Multi-company', 'Accounting', 'Inventory', 'HR & Expenses', 'Studio', 'Automations & server actions'],
+  skills: ['Odoo 16', 'Odoo 19', 'Python', 'PostgreSQL', 'OWL / JavaScript', 'QWeb', 'XML-RPC / JSON-RPC', 'Access rights & record rules', 'MRP', 'Point of Sale', 'ZATCA e-invoicing', 'Multi-company', 'Accounting', 'Inventory', 'HR & Expenses', 'Odoo Studio', 'Automations & server actions'],
   certs: [],
   contactTitle: 'Need Odoo that fits? Let’s talk.',
   contactTitle_ar: 'تحتاج أودو يناسب عملك؟ لنتحدث.'
