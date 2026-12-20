@@ -13,7 +13,7 @@ export const ODOO_AREAS = [
 // Counted read-only from the production system (records I created, tickets I
 // worked on that were closed, tasks assigned to me).
 export const ODOO_COUNTS = [
-  ['2,261', 'tickets solved', 'تذكرة محلولة'],
+  ['1,838', 'tickets solved', 'تذكرة محلولة'],
   ['184', 'project tasks', 'مهمة مشروع'],
   ['375', 'record rules', 'قاعدة سجلات'],
   ['109', 'access groups', 'مجموعة صلاحيات'],
