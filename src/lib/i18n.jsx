@@ -4,7 +4,7 @@ import { createContext, useContext } from 'react';
 // any field can have an Arabic twin named <field>_ar, filled from the dashboard.
 const UI = {
   en: {
-    skip: 'Skip to content', contact: 'Contact', viewWork: 'View work', cv: 'Download CV',
+    skip: 'Skip to content', contact: 'Contact', viewWork: 'See the work', cv: 'Download CV',
     basedIn: 'Based in', certs: 'Certifications', stack: 'Stack', top: 'back to top',
     lang: 'العربية', langLabel: 'Switch to Arabic',
     challenge: 'Challenge', approach: 'Approach', result: 'Result', open: 'Open case study', close: 'Close', visit: 'Open link',
@@ -17,7 +17,7 @@ const UI = {
     demoNote: 'demo content: add Firebase keys in src/config.js'
   },
   ar: {
-    skip: 'تخطَّ إلى المحتوى', contact: 'تواصل', viewWork: 'شاهد أعمالي', cv: 'تحميل السيرة الذاتية',
+    skip: 'تخطَّ إلى المحتوى', contact: 'تواصل', viewWork: 'شاهد الأعمال', cv: 'تحميل السيرة الذاتية',
     basedIn: 'المقر', certs: 'الشهادات', stack: 'الأدوات', top: 'العودة للأعلى',
     lang: 'English', langLabel: 'التبديل إلى الإنجليزية',
     challenge: 'التحدي', approach: 'الحل', result: 'النتيجة', open: 'افتح دراسة الحالة', close: 'إغلاق', visit: 'فتح الرابط',
