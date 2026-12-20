@@ -8,12 +8,12 @@ export const DEFAULT_SITE = {
     title_ar: 'مطوّر ومنفّذ أودو',
     headline: 'I make Odoo fit the way a business actually works.',
     headline_ar: 'أجعل أودو يعمل بالطريقة التي يعمل بها العمل فعلًا.',
-    bio: 'Custom Odoo 17 and 19 modules in Python, access rights that hold up in production, and the go-live work around them: manufacturing, point of sale, ZATCA e-invoicing and multi-company setups. I also run the Linux and Docker side, and I teach Python.',
-    bio_ar: 'موديولات أودو 17 و19 مخصصة بلغة بايثون، وصلاحيات تصمد في بيئة الإنتاج، وكل أعمال التشغيل حولها: التصنيع ونقاط البيع والفوترة الإلكترونية (زاتكا) والشركات المتعددة. وأدير أيضًا جانب لينكس ودوكر، وأدرّس بايثون.',
+    bio: 'Custom Odoo 16 and 19 modules in Python, access rights that hold up in production, and the go-live work around them: manufacturing, point of sale, ZATCA e-invoicing and multi-company setups. I also run the Linux and Docker side, and I teach Python.',
+    bio_ar: 'موديولات أودو 16 و19 مخصصة بلغة بايثون، وصلاحيات تصمد في بيئة الإنتاج، وكل أعمال التشغيل حولها: التصنيع ونقاط البيع والفوترة الإلكترونية (زاتكا) والشركات المتعددة. وأدير أيضًا جانب لينكس ودوكر، وأدرّس بايثون.',
     location: 'Egypt · working with Saudi teams',
     location_ar: 'مصر · أعمل مع فرق سعودية',
-    now: 'Odoo implementor and developer · Odoo 17 & 19',
-    now_ar: 'منفّذ ومطوّر أودو · أودو 17 و19',
+    now: 'Odoo implementor and developer · Odoo 16 & 19',
+    now_ar: 'منفّذ ومطوّر أودو · أودو 16 و19',
     available: true,
     availableText: 'Open to Odoo projects and full-time roles',
     availableText_ar: 'متاح لمشاريع أودو والوظائف بدوام كامل',
@@ -40,7 +40,7 @@ export const DEFAULT_SITE = {
     { key: 'contact', label: 'Contact', label_ar: 'تواصل', visible: true }
   ],
   stats: [
-    { value: '17 & 19', label: 'Odoo versions in production', label_ar: 'إصدارات أودو في الإنتاج' },
+    { value: '16 & 19', label: 'Odoo versions in production', label_ar: 'إصدارات أودو في الإنتاج' },
     { value: '11', label: 'Companies in one multi-company instance', label_ar: 'شركة في نظام واحد متعدد الشركات' },
     { value: '3', label: 'Languages per module: Arabic, English, Chinese', label_ar: 'لغات لكل موديول: عربي وإنجليزي وصيني' },
     { value: 'ZATCA', label: 'Saudi e-invoicing compliance', label_ar: 'امتثال الفوترة الإلكترونية السعودية' }
@@ -52,7 +52,7 @@ export const DEFAULT_SITE = {
     { role: 'Python Instructor', role_ar: 'مدرّب بايثون', company: 'Beginner and intermediate courses', company_ar: 'دورات للمبتدئين والمتوسطين', from: '', to: 'Present', to_ar: 'حتى الآن',
       note: 'Teach Python from first principles to working projects.', note_ar: 'أدرّس بايثون من الأساسيات حتى المشاريع العملية.' }
   ],
-  skills: ['Odoo 17', 'Odoo 19', 'Python', 'PostgreSQL', 'OWL / JavaScript', 'QWeb', 'XML-RPC / JSON-RPC', 'Access rights & record rules', 'MRP', 'Point of Sale', 'ZATCA e-invoicing', 'Multi-company', 'Docker', 'Linux', 'Git', 'GitHub Actions', 'Firebase', 'Cloudflare'],
+  skills: ['Odoo 16', 'Odoo 19', 'Python', 'PostgreSQL', 'OWL / JavaScript', 'QWeb', 'XML-RPC / JSON-RPC', 'Access rights & record rules', 'MRP', 'Point of Sale', 'ZATCA e-invoicing', 'Multi-company', 'Docker', 'Linux', 'Git', 'GitHub Actions', 'Firebase', 'Cloudflare'],
   certs: [],
   contactTitle: 'Need Odoo that fits? Let’s talk.',
   contactTitle_ar: 'تحتاج أودو يناسب عملك؟ لنتحدث.'

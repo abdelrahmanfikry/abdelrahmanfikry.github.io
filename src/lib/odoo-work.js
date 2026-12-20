@@ -1,4 +1,4 @@
-// Real Odoo 17/19 deliveries, grouped by area. Client data is never shown:
+// Real Odoo 16/19 deliveries, grouped by area. Client data is never shown:
 // each entry is the problem, what was built, and the technique.
 export const ODOO_AREAS = [
   ['security', 'Access & security', 'الصلاحيات والأمان'],
