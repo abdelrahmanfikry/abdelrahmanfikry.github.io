@@ -20,6 +20,8 @@
   .page { @apply mx-auto w-full max-w-page px-3 sm:px-4; }
   .card { @apply rounded-lg border border-line bg-ink-900; }
   .eyebrow { @apply font-mono text-xs uppercase tracking-widest text-muted; }
+  /* Arabic letters join, so spacing them apart breaks the words. */
+  [dir='rtl'] .eyebrow, [dir='rtl'] .font-mono:not([dir='ltr'] *) { @apply font-sans tracking-normal; }
   .prose-body { @apply max-w-measure text-base text-muted; }
 
   .btn { @apply inline-flex min-h-tap items-center justify-center gap-1 rounded px-3 text-sm font-medium transition; }
