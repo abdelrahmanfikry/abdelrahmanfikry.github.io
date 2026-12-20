@@ -26,8 +26,11 @@ function Flow({ items, kind }) {
 function Visual({ p, fill = false }) {
   const img = useImage(p.image);
   const [broken, setBroken] = useState(false);
+  const ref = useRef(null);
+  // An image that failed before React attached its handlers would stay broken.
+  useEffect(() => { const i = ref.current; if (i && i.complete && !i.naturalWidth) setBroken(true); }, [img]);
   return img && !broken
-    ? <img src={img} width="1280" height="720" alt="" onError={() => setBroken(true)} loading="lazy" decoding="async" className={`block aspect-video h-auto w-full object-cover object-top transition group-hover:scale-105 ${fill ? 'md:aspect-auto md:h-full' : ''}`} />
+    ? <img ref={ref} src={img} width="1280" height="720" alt="" onError={() => setBroken(true)} loading="lazy" decoding="async" className={`block aspect-video h-auto w-full object-cover object-top transition group-hover:scale-105 ${fill ? 'md:aspect-auto md:h-full' : ''}`} />
     : <Flow items={tags(p.tags)} kind={p.kind} />;
 }
 

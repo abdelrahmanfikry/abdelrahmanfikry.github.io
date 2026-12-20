@@ -17,7 +17,7 @@ export default function Nav({ site, sections }) {
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink-950">
       <nav aria-label="Main" className="page flex min-h-7 items-center justify-between gap-2">
         <a href="#top" className="flex min-h-tap min-w-tap items-center gap-1 rounded">
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} width="32" height="32" alt="" className="h-4 w-4" />
+          <img src="./favicon.svg" width="32" height="32" alt="" className="h-4 w-4" />
           <span className="hidden text-sm font-medium text-fg lg:inline">{name}</span>
           <span className="sr-only lg:hidden">{name}, {t('top')}</span>
         </a>

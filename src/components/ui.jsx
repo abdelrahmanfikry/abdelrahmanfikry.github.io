@@ -3,8 +3,9 @@ import { getImage } from '../lib/store.js';
 import { useT } from '../lib/i18n.jsx';
 // Shared building blocks: the section frame, the asset helper and one icon set.
 
-// Public files resolve against Vite's base, so the same build works at any path.
-export const asset = p => (p ? `${import.meta.env.BASE_URL}${p.replace(/^\.?\//, '')}` : '');
+// Relative to the page, so the same build works at any path (the prerender step
+// would otherwise bake in the domain root).
+export const asset = p => (p ? `./${p.replace(/^\.?\//, "")}` : "");
 
 // Images uploaded from the dashboard are stored by id; resolve them after mount.
 // Files shipped with the site (work/…) resolve straight away, so they are in
