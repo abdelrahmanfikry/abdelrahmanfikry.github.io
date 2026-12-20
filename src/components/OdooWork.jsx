@@ -18,7 +18,7 @@ export default function OdooWork({ id, label, kicker }) {
     <Section id={id} label={label} kicker={kicker} band
       intro={ar ? 'تنفيذات حقيقية في بيئة إنتاج متعددة الشركات: تجارة وتصنيع وتجزئة، من السعودية والإمارات حتى مصانع الصين. كل بطاقة مشكلة حقيقية وطريقة حلّها.'
         : 'Real deliveries on a multi-company production system: trading, manufacturing and retail, from Saudi Arabia and the UAE to factories in China. Every card is a real problem and how I solved it.'}>
-      <p className="reveal eyebrow mb-1">{ar ? 'من النظام نفسه، بأرقامه الفعلية' : 'Counted from the system itself'}</p>
+      <p className="reveal eyebrow mb-1">{ar ? 'من نظام الإنتاج نفسه، بأرقامه الفعلية' : 'Counted from the live system'}</p>
       <dl className="reveal grid grid-cols-2 gap-3 border-y border-line py-3 md:grid-cols-4">
         {stats.map(([v, l]) => (
           <div key={l} className="flex flex-col gap-1">
