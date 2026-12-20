@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install
+      - name: Screenshot live projects
+        run: npx -y playwright@1.49 install --with-deps chromium && npm i --no-save playwright@1.49 && node scripts/shots.mjs
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
