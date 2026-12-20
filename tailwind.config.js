@@ -26,7 +26,7 @@ export default {
       '7xl': ['80px', { lineHeight: '1.02' }]
     },
     extend: {
-      fontFamily: { sans: ['Geist', 'Inter', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] },
+      fontFamily: { sans: ['Geist', 'Inter', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] },
       // Text pairs checked against ink-950 and ink-900: fg 17:1, muted 7.4:1, accent 8.2:1.
       colors: {
         ink: { 950: '#05060A', 900: '#0B0D13', 800: '#12151D', 700: '#1C2029' },
