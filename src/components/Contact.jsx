@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { sendMessage } from '../lib/store.js';
+import { sendMessage, DEMO } from '../lib/store.js';
 import { Section, Icon, CvButton } from './ui.jsx';
 import { useT } from '../lib/i18n.jsx';
 
@@ -8,12 +8,21 @@ export default function Contact({ id, label, kicker, site }) {
   const { t, tx, lang } = useT();
   const [state, setState] = useState('idle');
   const submit = async e => {
-    e.preventDefault(); setState('sending');
+    e.preventDefault();
+    // Without Firebase there is nowhere to store a message, so hand it to the
+    // visitor's mail app, addressed and filled in, instead of losing it.
+    if (DEMO) {
+      const f = Object.fromEntries(new FormData(e.target));
+      const to = p.email || 'abdelrahmanfikry1@gmail.com';
+      location.href = `mailto:${to}?subject=${encodeURIComponent('Portfolio: ' + f.name)}&body=${encodeURIComponent(f.body + '\n\n' + f.name + ' <' + f.email + '>')}`;
+      setState('mail'); return;
+    }
+    setState('sending');
     try { await sendMessage(Object.fromEntries(new FormData(e.target))); e.target.reset(); setState('sent'); }
     catch { setState('error'); }
   };
   const field = 'min-h-tap w-full rounded border border-line bg-ink-950 px-2 py-1 text-base text-fg';
-  const msg = { idle: lang === 'ar' ? 'تصل مباشرة إلى بريدي.' : 'Goes straight to my inbox.', sending: t('sending'), sent: t('sent'), error: t('failed') }[state];
+  const msg = { idle: DEMO ? (lang === 'ar' ? 'يفتح تطبيق البريد برسالتك جاهزة.' : 'Opens your mail app with the message ready.') : (lang === 'ar' ? 'تصل مباشرة إلى بريدي.' : 'Goes straight to my inbox.'), sending: t('sending'), sent: t('sent'), error: t('failed'), mail: lang === 'ar' ? 'فُتح تطبيق البريد برسالتك، اضغط إرسال من هناك.' : 'Your mail app opened with the message. Press send there.' }[state];
   return (
     <Section id={id} label={label} kicker={kicker} band title={lang === 'ar' ? 'لنتحدث.' : "Let's talk."}>
       <div className="grid gap-6">
