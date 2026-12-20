@@ -10,7 +10,7 @@ export default {
       8: '64px', 10: '80px', 12: '96px', 14: '112px', 16: '128px', 32: '256px', 40: '320px'
     },
     // Radius scale: small chips, controls, cards, pills.
-    borderRadius: { none: '0', sm: '4px', DEFAULT: '8px', lg: '16px', full: '9999px' },
+    borderRadius: { none: '0', sm: '4px', DEFAULT: '8px', lg: '16px', xl: '24px', '2xl': '32px', full: '9999px' },
     // Body scale (xs–lg, line-height 1.6) and heading scale (xl–7xl, tighter).
     fontSize: {
       xs: ['12px', { lineHeight: '1.6' }],
@@ -23,17 +23,18 @@ export default {
       '4xl': ['40px', { lineHeight: '1.15' }],
       '5xl': ['48px', { lineHeight: '1.08' }],
       '6xl': ['64px', { lineHeight: '1.04' }],
-      '7xl': ['80px', { lineHeight: '1.02' }]
+      '7xl': ['80px', { lineHeight: '1.02' }],
+      '8xl': ['104px', { lineHeight: '1' }]
     },
     extend: {
       fontFamily: { sans: ['Geist', 'Inter', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] },
-      // Text pairs checked against ink-950 and ink-900: fg 17:1, muted 7.4:1, accent 8.2:1.
+      // Light theme. Text on white / #F5F5F7: fg 16.8:1 / 15.4:1, muted 5.1:1 / 4.7:1, accent 4.6:1.
       colors: {
-        ink: { 950: '#05060A', 900: '#0B0D13', 800: '#12151D', 700: '#1C2029' },
-        fg: '#F4F4F5',
-        muted: '#A1A1AA',
-        line: 'rgb(255 255 255 / 0.1)',
-        accent: '#4CB782'
+        ink: { 950: '#FFFFFF', 900: '#F5F5F7', 800: '#E8E8ED', 700: '#D2D2D7' },
+        fg: '#1D1D1F',
+        muted: '#6E6E73',
+        line: 'rgb(0 0 0 / 0.08)',
+        accent: '#0066CC', accent2: '#7B61FF'
       },
       maxWidth: { measure: '70ch', page: '1120px', shell: '1360px' },
       minHeight: { svh: '100svh', tap: '48px' },
