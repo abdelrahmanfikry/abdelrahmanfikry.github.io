@@ -1,47 +1,38 @@
-import { useState } from 'react';
-import { Section } from './ui.jsx';
+import { useRef } from 'react';
+import { Icon } from './ui.jsx';
 import { CASES } from '../lib/odoo-work.js';
 import { useT } from '../lib/i18n.jsx';
 
-// Tabs on the left, the open case on the right: problem, solution, result.
-export default function CaseStudies({ id, label, kicker }) {
+// Apple-style rail: big cards you swipe through, one story each.
+export default function CaseStudies({ id, label }) {
   const { lang } = useT();
   const ar = lang === 'ar';
-  const [i, setI] = useState(0);
-  const c = CASES[i];
+  const rail = useRef(null);
   const L = ar ? { p: 'المشكلة', s: 'الحل', r: 'النتيجة' } : { p: 'Problem', s: 'Solution', r: 'Result' };
-  const key = e => {
-    const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-    if (!d) return; e.preventDefault();
-    const n = (i + d + CASES.length) % CASES.length; setI(n);
-    document.getElementById(`case-tab-${n}`)?.focus();
-  };
+  const go = d => { const r = rail.current; r.scrollBy({ left: d * (ar ? -1 : 1) * Math.min(584, r.clientWidth * 0.9), behavior: 'smooth' }); };
   return (
-    <Section id={id} label={label} kicker={kicker}
-      intro={ar ? 'خمس حالات من الإنتاج، كل واحدة بمشكلتها وحلها ونتيجتها.' : 'Five deliveries from production, each with the problem, the fix and what changed.'}>
-      <div className="grid gap-3 md:grid-cols-12">
-        <div role="tablist" aria-orientation="vertical" aria-label={label} onKeyDown={key} className="reveal flex gap-1 overflow-x-auto md:col-span-4 md:flex-col md:overflow-visible">
-          {CASES.map((x, n) => (
-            <button key={x.en} id={`case-tab-${n}`} role="tab" type="button" aria-selected={n === i} aria-controls="case-panel" tabIndex={n === i ? 0 : -1}
-              onClick={() => setI(n)} className={`case-tab ${n === i ? 'is-on' : ''}`}>
-              <span dir="ltr" className="font-mono text-xs text-muted">{x.mod}</span>
-              <span className="text-sm font-medium">{ar ? x.ar : x.en}</span>
-            </button>
-          ))}
-        </div>
-        <article id="case-panel" role="tabpanel" aria-labelledby={`case-tab-${i}`} key={i} className="card beam case-in flex flex-col gap-3 p-3 md:col-span-8">
-          <h3 className="text-2xl font-semibold tracking-tight text-fg">{ar ? c.ar : c.en}</h3>
-          {[['p', c.problem, c.problem_ar], ['s', c.solution, c.solution_ar], ['r', c.result, c.result_ar]].map(([k, en, a]) => (
-            <div key={k} className="flex flex-col gap-1">
-              <p className={`eyebrow ${k === 'r' ? 'text-accent' : ''}`}>{L[k]}</p>
-              <p className={k === 'r' ? 'text-base text-fg' : 'text-base text-muted'}>{ar ? a : en}</p>
-            </div>
-          ))}
-          <ul className="mt-auto flex flex-wrap gap-1 border-t border-line pt-2">
-            {(ar ? c.facts_ar : c.facts).map(f => <li key={f} className="chip min-h-5">{f}</li>)}
-          </ul>
-        </article>
+    <section id={id} aria-labelledby={`${id}-title`} className="py-12 sm:py-16">
+      <header className="reveal page mb-6 flex flex-col items-center gap-2 text-center">
+        <p className="eyebrow">{label}</p>
+        <h2 id={`${id}-title`} className="display text-balance text-4xl font-semibold text-fg sm:text-6xl">{ar ? 'مشكلة حقيقية. حل يعمل.' : 'Real problems. Fixes that ship.'}</h2>
+        <p className="prose-body">{ar ? 'خمس حالات من الإنتاج، كل واحدة بمشكلتها وحلّها ونتيجتها.' : 'Five deliveries from production, each with the problem, the fix and what changed.'}</p>
+      </header>
+      <ul ref={rail} className="rail" aria-label={label}>
+        {CASES.map((c, n) => (
+          <li key={c.en} className="card reveal lift flex flex-col gap-3 p-4">
+            <p className="flex items-center justify-between text-sm"><span dir="ltr" className="font-mono text-muted">{c.mod}</span><span className="text-muted" dir="ltr">{n + 1} / {CASES.length}</span></p>
+            <h3 className="display text-3xl font-semibold text-fg">{ar ? c.ar : c.en}</h3>
+            <div className="flex flex-col gap-1"><p className="text-sm font-semibold text-fg">{L.p}</p><p className="text-base text-muted">{ar ? c.problem_ar : c.problem}</p></div>
+            <div className="flex flex-col gap-1"><p className="text-sm font-semibold text-fg">{L.s}</p><p className="text-base text-muted">{ar ? c.solution_ar : c.solution}</p></div>
+            <div className="mt-auto flex flex-col gap-1 rounded-lg bg-white p-2"><p className="grad text-sm font-semibold">{L.r}</p><p className="text-base text-fg">{ar ? c.result_ar : c.result}</p></div>
+            <ul className="flex flex-wrap gap-1">{(ar ? c.facts_ar : c.facts).map(f => <li key={f} className="chip min-h-5">{f}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <div className="page flex justify-end gap-1">
+        <button type="button" onClick={() => go(-1)} aria-label={ar ? 'السابق' : 'Previous'} className="grid h-6 w-6 place-items-center rounded-full bg-ink-900 text-fg hover:bg-ink-800"><Icon name="chevron" className="rotate-90 rtl:-rotate-90" /></button>
+        <button type="button" onClick={() => go(1)} aria-label={ar ? 'التالي' : 'Next'} className="grid h-6 w-6 place-items-center rounded-full bg-ink-900 text-fg hover:bg-ink-800"><Icon name="chevron" className="-rotate-90 rtl:rotate-90" /></button>
       </div>
-    </Section>
+    </section>
   );
 }

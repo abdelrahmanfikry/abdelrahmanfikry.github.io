@@ -104,7 +104,7 @@ export default function Projects({ id, label, kicker, projects }) {
   const shown = kind === 'all' ? projects : projects.filter(p => (p.kind || 'web') === kind);
   const opener = useRef(null);
   return (
-    <Section id={id} label={label} kicker={kicker} intro={lang === 'ar' ? 'شغل حقيقي ومنشور الآن. افتح أي بطاقة لترى القصة والموقع الحي والكود.' : 'Real work, live right now. Open any card for the story, the live site and the code.'}>
+    <Section id={id} label={label} kicker={kicker} band title={lang === 'ar' ? 'مواقع وتطبيقات حية.' : 'Built, shipped, live.'} intro={lang === 'ar' ? 'شغل حقيقي ومنشور الآن. افتح أي بطاقة لترى القصة والموقع الحي والكود.' : 'Real work, live right now. Open any card for the story, the live site and the code.'}>
       {kinds.length > 2 && (
         <div role="group" aria-label={lang === 'ar' ? 'تصفية' : 'Filter'} className="mb-3 flex flex-wrap gap-1">
           {kinds.map(([k, l]) => (

@@ -31,13 +31,13 @@ export function useActive(keys) {
   return active;
 }
 
-export function Section({ id, label, kicker, band = false, children, intro }) {
+export function Section({ id, label, kicker, band = false, children, intro, title }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={band ? 'border-y border-line bg-ink-900 lg:border-0 lg:bg-transparent' : ''}>
-      <div className={`page lg:max-w-none lg:px-0 ${band ? 'py-10 sm:py-12' : 'py-12 sm:py-16'} lg:py-12`}>
-        <header className="reveal mb-5 flex max-w-measure flex-col gap-1">
-          <p className="eyebrow">{kicker} / {label}</p>
-          <h2 id={`${id}-title`} className="text-3xl lg:text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{label}</h2>
+    <section id={id} aria-labelledby={`${id}-title`} className={band ? 'bg-ink-900' : ''}>
+      <div className="page py-12 sm:py-16">
+        <header className="reveal mx-auto mb-8 flex max-w-measure flex-col items-center gap-2 text-center">
+          <p className="eyebrow">{label}</p>
+          <h2 id={`${id}-title`} className="display text-balance text-4xl font-semibold text-fg sm:text-6xl">{title || label}</h2>
           {intro && <p className="prose-body mt-1">{intro}</p>}
         </header>
         {children}
@@ -61,6 +61,7 @@ const P = {
   book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 1 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z',
   chevron: 'm6 9 6 6 6-6',
   code: 'm16 18 6-6-6-6M8 6l-6 6 6 6',
+  lock: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
   search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
   globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'
 };

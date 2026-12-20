@@ -4,9 +4,9 @@ import { useT } from '../lib/i18n.jsx';
 // Open section: a plain dated list. Dates sit in their own column so the
 // role titles share one baseline down the page.
 export default function Experience({ id, label, kicker, site }) {
-  const { tx } = useT();
+  const { tx, lang } = useT();
   return (
-    <Section id={id} label={label} kicker={kicker}>
+    <Section id={id} label={label} kicker={kicker} title={lang === 'ar' ? 'أين أعمل.' : 'Where I work.'}>
       <ol className="flex flex-col">
         {site.experience.map(e => (
           <li key={e.role + e.company} className="reveal grid gap-1 border-t border-line py-3 md:grid-cols-12 md:gap-3">

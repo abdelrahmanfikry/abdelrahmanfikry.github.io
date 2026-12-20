@@ -1,44 +1,33 @@
-import { useEffect, useState } from 'react';
 import { useT } from '../lib/i18n.jsx';
-import { Icon } from './ui.jsx';
+import { Icon, useActive } from './ui.jsx';
 
-// Solid bar, no blur. Links underline when active or hovered, so state is not colour alone.
+// Thin translucent bar, like apple.com: name, sections, search, language, contact.
 export default function Nav({ site, sections, onSearch }) {
   const { t, tx, lang, setLang } = useT();
-  const [active, setActive] = useState('');
-  useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(s => { const el = document.getElementById(s.key); el && io.observe(el); });
-    return () => io.disconnect();
-  }, [sections]);
+  const active = useActive(sections.map(s => s.key));
   const links = sections.filter(s => s.key !== 'contact');
-  const name = tx(site.profile, 'name');
-
+  const ar = lang === 'ar';
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink-950 lg:hidden">
-      <nav aria-label="Main" className="page flex min-h-7 items-center justify-between gap-2">
-        <a href="#top" className="flex min-h-tap min-w-tap items-center gap-1 rounded">
-          <img src="./favicon.svg" width="32" height="32" alt="" className="h-4 w-4" />
-          <span className="hidden text-sm font-medium text-fg lg:inline">{name}</span>
-          <span className="sr-only lg:hidden">{name}, {t('top')}</span>
+    <header className="bar fixed inset-x-0 top-0 z-40 border-b border-line">
+      <nav aria-label={ar ? 'الرئيسية' : 'Main'} className="page flex min-h-6 items-center justify-between gap-2">
+        <a href="#top" className="flex min-h-tap items-center gap-1 rounded text-sm font-semibold text-fg">
+          {tx(site.profile, 'name')}
         </a>
-        <ul className="hidden items-center lg:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {links.map(s => (
             <li key={s.key}>
               <a href={`#${s.key}`} aria-current={active === s.key ? 'true' : undefined}
-                className={`flex min-h-tap min-w-tap items-center justify-center rounded px-1 text-sm underline-offset-8 transition hover:text-fg hover:underline ${active === s.key ? 'text-fg underline decoration-accent decoration-2' : 'text-muted'}`}>
+                className={`flex min-h-tap items-center rounded px-1 text-xs transition hover:text-fg ${active === s.key ? 'text-fg' : 'text-muted'}`}>
                 {tx(s, 'label')}
               </a>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-1">
-          <button type="button" onClick={onSearch} aria-label={lang === 'ar' ? 'بحث' : 'Search'} className="btn min-w-tap px-1 text-muted hover:text-fg"><Icon name="search" size={20} /></button>
-          <button type="button" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={t('langLabel')}
-            lang={lang === 'ar' ? 'en' : 'ar'} className="btn min-w-tap px-1 text-sm text-muted hover:text-fg hover:underline underline-offset-8">
-            {t('lang')}
-          </button>
-          <a href="#contact" className="btn-ghost">{t('contact')}</a>
+        <div className="flex items-center">
+          <button type="button" onClick={onSearch} aria-label={ar ? 'بحث' : 'Search'} className="flex min-h-tap min-w-tap items-center justify-center rounded text-muted hover:text-fg"><Icon name="search" /></button>
+          <button type="button" onClick={() => setLang(ar ? 'en' : 'ar')} aria-label={t('langLabel')} lang={ar ? 'en' : 'ar'}
+            className="flex min-h-tap min-w-tap items-center justify-center rounded px-1 text-xs text-muted hover:text-fg">{t('lang')}</button>
+          <a href="#contact" className="ms-1 inline-flex min-h-5 items-center rounded-full bg-accent px-2 text-xs font-medium text-white hover:bg-[#0077ED]">{t('contact')}</a>
         </div>
       </nav>
     </header>
