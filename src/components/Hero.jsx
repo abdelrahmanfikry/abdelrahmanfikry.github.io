@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState } from 'react';
 import { Icon, CvButton } from './ui.jsx';
+import { useT } from '../lib/i18n.jsx';
 
 const Scene3D = lazy(() => import('./Scene3D.jsx'));
 
@@ -26,6 +27,7 @@ function useSceneAllowed() {
 
 export default function Hero({ site }) {
   const p = site.profile;
+  const { t, tx } = useT();
   const scene = useSceneAllowed();
 
   return (
@@ -37,23 +39,23 @@ export default function Hero({ site }) {
 
       <div className="page flex min-h-svh flex-col justify-center pb-10 pt-14">
         <div className="max-w-measure lg:w-7/12">
-          <p className="eyebrow">{p.title} · {p.location}</p>
+          <p className="eyebrow">{tx(p, 'title')} · {tx(p, 'location')}</p>
           <h1 id="hero-title" className="mt-2 text-balance text-5xl font-semibold tracking-tight text-fg sm:text-6xl lg:text-7xl">
-            {p.headline}
+            {tx(p, 'headline')}
           </h1>
-          <p className="mt-3 text-lg text-muted">{p.bio}</p>
-          {p.now && (
+          <p className="mt-3 text-lg text-muted">{tx(p, 'bio')}</p>
+          {tx(p, 'now') && (
             <p className="mt-2 flex items-center gap-1 font-mono text-sm text-fg">
-              <span className="h-1 w-1 rounded-full bg-fg" aria-hidden="true" />{p.now}
+              <span className="h-1 w-1 rounded-full bg-fg" aria-hidden="true" />{tx(p, 'now')}
             </p>
           )}
           <div className="mt-4 flex flex-wrap items-center gap-1">
-            <a href="#projects" className="btn-primary">View work<Icon name="right" /></a>
+            <a href="#projects" className="btn-primary">{t('viewWork')}<Icon name="right" className="rtl:-scale-x-100" /></a>
             <CvButton p={p} />
             {p.github && <a href={p.github} target="_blank" rel="noopener" aria-label="GitHub" className="btn-ghost w-6 px-0"><Icon name="github" size={20} /></a>}
             {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="btn-ghost w-6 px-0"><Icon name="linkedin" size={20} /></a>}
           </div>
-          {p.available && <p className="mt-3 text-sm text-muted">{p.availableText}</p>}
+          {p.available && <p className="mt-3 text-sm text-muted">{tx(p, 'availableText')}</p>}
         </div>
       </div>
     </section>
