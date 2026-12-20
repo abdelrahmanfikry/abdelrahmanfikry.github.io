@@ -10,17 +10,17 @@ export const ODOO_AREAS = [
   ['platform', 'Engineering & delivery', 'الهندسة والتسليم']
 ];
 
-// Counted from the Odoo system itself (records created by me, tickets solved
-// on my queue). Taken from the test copy, so production is at least this.
+// Counted read-only from the production system (records I created, tickets I
+// worked on that were closed, tasks assigned to me).
 export const ODOO_COUNTS = [
-  ['149', 'tickets solved', 'تذكرة محلولة'],
-  ['366', 'record rules', 'قاعدة سجلات'],
-  ['254', 'server actions', 'إجراء خادم'],
-  ['212', 'menus', 'قائمة'],
-  ['138', 'views', 'واجهة'],
-  ['122', 'custom fields', 'حقل مخصص'],
-  ['112', 'access groups', 'مجموعة صلاحيات'],
-  ['88', 'automations', 'أتمتة']
+  ['2,261', 'tickets solved', 'تذكرة محلولة'],
+  ['184', 'project tasks', 'مهمة مشروع'],
+  ['375', 'record rules', 'قاعدة سجلات'],
+  ['109', 'access groups', 'مجموعة صلاحيات'],
+  ['110', 'automations', 'أتمتة'],
+  ['198', 'server actions', 'إجراء خادم'],
+  ['141', 'views', 'واجهة'],
+  ['118', 'custom fields', 'حقل مخصص']
 ];
 
 const W = (area, mod, en, ar, how, how_ar, tech) => ({ area, mod, en, ar, how, how_ar, tech });
