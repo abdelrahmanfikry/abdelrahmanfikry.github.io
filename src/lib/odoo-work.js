@@ -95,3 +95,50 @@ export const ODOO_WORK = [
     'A read-only review of every custom and third-party module, Studio change, automation and rule, with a roadmap of what to keep and remove.',
     'مراجعة قراءة فقط لكل موديول مخصص وطرف ثالث وتعديل Studio وأتمتة وقاعدة، مع خارطة لما يبقى وما يُزال.', 'audit · architecture')
 ];
+
+// Case studies: the longer story behind a few deliveries. Every fact here is
+// what was built and where it runs; no invented percentages.
+const C = (mod, en, ar, problem, problem_ar, solution, solution_ar, result, result_ar, facts, facts_ar) =>
+  ({ mod, en, ar, problem, problem_ar, solution, solution_ar, result, result_ar, facts, facts_ar });
+export const CASES = [
+  C('product.category', 'Locking the product catalogue', 'قفل كتالوج المنتجات',
+    'Prices, costs and barcodes were being edited by anyone with product access, and mistakes reached invoices.',
+    'الأسعار والتكاليف والباركود كان يعدّلها أي حد عنده صلاحية المنتجات، والأخطاء كانت توصل للفواتير.',
+    'One checkbox on a product category freezes every product in it and its sub-categories, enforced by global record rules. A Request Unlock button sends an activity to the approvers.',
+    'علامة واحدة على فئة المنتجات تقفل كل منتجاتها وفئاتها الفرعية، بقواعد سجلات عامة. وزر «طلب فتح» يرسل نشاطًا للمعتمدين.',
+    'Product data changes only through an approval, and the whole setup is data records: no module, fully reversible.',
+    'بيانات المنتج لا تتغيّر إلا بموافقة، والإعداد كله سجلات بيانات: بلا موديول، وقابل للتراجع بالكامل.',
+    ['3 permission groups', 'write + unlink rules', 'per-company scope'], ['3 مجموعات صلاحيات', 'قواعد كتابة وحذف', 'نطاق لكل شركة']),
+  C('stock.picking', 'Quality control moved to the factory', 'نقل فحص الجودة للمصنع',
+    'Goods from the Chinese factories were inspected only on arrival in Saudi Arabia, weeks after a defect could have been stopped.',
+    'البضاعة من مصانع الصين كانت تتفحص بس لما توصل السعودية، بعد أسابيع من إمكانية إيقاف العيب.',
+    'Quality points attached to the delivery orders of both factories, at container loading: one mandatory check and five random checks per company.',
+    'نقاط جودة على أوامر التسليم في المصنعين وقت تحميل الحاوية: فحص إلزامي وخمسة فحوص عشوائية لكل شركة.',
+    'Defects are caught before shipping, and the on-the-way receipts in Saudi Arabia are relieved of the same checks.',
+    'العيوب تُكتشف قبل الشحن، واستلامات «بضاعة بالطريق» في السعودية اتخففت من نفس الفحوص.',
+    ['12 quality points', '2 factories', 'mandatory + random 50%'], ['12 نقطة جودة', 'مصنعان', 'إلزامي + عشوائي 50%']),
+  C('hr.expense', 'One employee, expenses on any company', 'موظف واحد ونفقات على أي شركة',
+    'A custodian working for several companies needed a separate employee record per company, and saw expenses that were not his.',
+    'أمين العهدة اللي بيشتغل لكذا شركة كان محتاج سجل موظف لكل شركة، وكان بيشوف نفقات مش بتاعته.',
+    'A group that inherits the approver rights, plus a global rule that narrows what members see to their own expenses, custody and records.',
+    'جروب يرث صلاحيات المعتمد، مع قاعدة عامة تحصر رؤية الأعضاء في نفقاتهم وعهدتهم وسجلاتهم.',
+    'One employee record creates expenses on every company enabled on the user, and sees only his own.',
+    'سجل موظف واحد ينشئ نفقات على كل شركة مفعّلة للمستخدم، ولا يرى إلا نفقاته.',
+    ['11 companies', '1 employee record', 'stock rules untouched'], ['11 شركة', 'سجل موظف واحد', 'بدون لمس القواعد الأصلية']),
+  C('account.analytic.line', 'Managers see their whole team’s timesheets', 'المدير يشوف تايم شيت فريقه كله',
+    'Managers could see only their own timesheets and had to ask each employee for theirs.',
+    'المديرين كانوا يشوفوا تايم شيت نفسهم بس، ويطلبوه من كل موظف.',
+    'The standard My Timesheets menu was widened for a team group to follow the HR manager tree, grouped per employee by default.',
+    'قائمة My Timesheets الأصلية اتوسّعت لجروب الفريق عشان تمشي مع شجرة المديرين، ومجمّعة لكل موظف تلقائيًا.',
+    'Deployed on production; regular employees still see only their own lines.',
+    'منشور على الإنتاج، والموظف العادي لسه بيشوف سطوره بس.',
+    ['3 levels deep', 'no custom module', 'live in production'], ['3 مستويات', 'بلا موديول', 'على الإنتاج']),
+  C('stock.location', 'QR labels the warehouse scanners can read', 'ملصقات QR تقرأها أجهزة المستودع',
+    'Locations and products needed printed labels in two sizes, with Chinese names that printed as empty boxes.',
+    'المواقع والمنتجات محتاجة ملصقات بمقاسين، والأسماء الصيني كانت بتطبع مربعات فاضية.',
+    'Print QR Label actions on locations and products: the QR holds the exact barcode, a Chinese font embedded only in these labels, and text that shrinks for long names.',
+    'إجراءات «طباعة ملصق QR» على المواقع والمنتجات: الكود يحمل الباركود نفسه، وخط صيني مدمج في الملصقات دي بس، ونص بيصغر للأسماء الطويلة.',
+    'Live in production; the handheld scanners match labels without any change on their side.',
+    'شغّال على الإنتاج، وأجهزة المسح بتطابق الملصقات من غير أي تغيير عندها.',
+    ['60×40 and 110×100 mm', '3 models', 'Arabic, English, Chinese'], ['60×40 و110×100 مم', '3 موديلات', 'عربي وإنجليزي وصيني'])
+];

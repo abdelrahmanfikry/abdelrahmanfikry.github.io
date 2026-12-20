@@ -30,6 +30,7 @@ export const DEFAULT_SITE = {
   sections: [
     { key: 'bento', label: 'About', label_ar: 'نبذة', visible: true },
     { key: 'odoo', label: 'Odoo, live', label_ar: 'أودو مباشرة', visible: true },
+    { key: 'cases', label: 'Case studies', label_ar: 'دراسات حالة', visible: true },
     { key: 'odoowork', label: 'Odoo work', label_ar: 'شغلي في أودو', visible: true },
     { key: 'projects', label: 'Sites & apps', label_ar: 'مواقع وتطبيقات', visible: true },
     { key: 'github', label: 'On GitHub', label_ar: 'على GitHub', visible: true },
