@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getImage } from '../lib/store.js';
+import { useT } from '../lib/i18n.jsx';
 // Shared building blocks: the section frame, the asset helper and one icon set.
 
 // Public files resolve against Vite's base, so the same build works at any path.
@@ -61,17 +62,18 @@ function useFile(id) {
   return u;
 }
 export function CvButton({ p, className = 'btn-ghost' }) {
+  const { t } = useT();
   const pdf = useFile(p.cv), docx = useFile(p.cvDocx);
   const name = (p.name || 'CV').replace(/\s+/g, '-');
   if (!pdf && !docx) return null;
   if (!docx || !pdf) {
     const href = pdf || docx;
-    return <a href={href} download={`${name}-CV.${pdf ? 'pdf' : 'docx'}`} className={className}><Icon name="download" />Download CV <span className="text-muted">{pdf ? 'PDF' : 'Word'}</span></a>;
+    return <a href={href} download={`${name}-CV.${pdf ? 'pdf' : 'docx'}`} className={className}><Icon name="download" />{t('cv')} <span className="text-muted">{pdf ? 'PDF' : 'Word'}</span></a>;
   }
   return (
     <details className="group relative">
       <summary className={`${className} cursor-pointer list-none`}>
-        <Icon name="download" />Download CV<Icon name="chevron" className="transition group-open:rotate-180" />
+        <Icon name="download" />{t('cv')}<Icon name="chevron" className="transition group-open:rotate-180" />
       </summary>
       <div className="card absolute start-0 top-full z-20 mt-1 flex min-w-full flex-col p-1">
         <a href={pdf} download={`${name}-CV.pdf`} className="btn justify-start hover:bg-ink-800">PDF</a>
