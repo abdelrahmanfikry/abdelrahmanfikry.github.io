@@ -35,7 +35,7 @@ export default {
         line: 'rgb(255 255 255 / 0.1)',
         accent: '#4CB782'
       },
-      maxWidth: { measure: '70ch', page: '1120px' },
+      maxWidth: { measure: '70ch', page: '1120px', shell: '1360px' },
       minHeight: { svh: '100svh', tap: '48px' },
       minWidth: { tap: '48px', diagram: '960px' },
       maxHeight: { svh: '100svh' },
