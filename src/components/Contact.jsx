@@ -15,7 +15,7 @@ export default function Contact({ id, label, kicker, site }) {
   const field = 'min-h-tap w-full rounded border border-line bg-ink-950 px-2 py-1 text-base text-fg';
   const msg = { idle: lang === 'ar' ? 'تصل مباشرة إلى بريدي.' : 'Goes straight to my inbox.', sending: t('sending'), sent: t('sent'), error: t('failed') }[state];
   return (
-    <Section id={id} label={label} kicker={kicker}>
+    <Section id={id} label={label} kicker={kicker} band>
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="reveal flex flex-col gap-3 lg:col-span-5">
           <p className="text-3xl font-semibold tracking-tight text-fg">{tx(site, 'contactTitle')}</p>

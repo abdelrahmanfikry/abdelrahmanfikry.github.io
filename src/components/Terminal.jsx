@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Section } from './ui.jsx';
 import { useT } from '../lib/i18n.jsx';
+import { ODOO_WORK } from '../lib/odoo-work.js';
 
 // A working shell, not a typing animation: commands read the live site data,
 // call the GitHub API, switch the language and move around the page.
@@ -33,7 +34,7 @@ export default function Terminal({ id, label, kicker, site, projects }) {
     },
     skills: () => [site.skills.join(' · ')],
     experience: () => site.experience.map(e => `  ${tx(e, 'role')} @ ${tx(e, 'company')}  (${[tx(e, 'from'), tx(e, 'to')].filter(Boolean).join(' – ')})`),
-    modules: () => projects.filter(x => x.kind === 'odoo').map(x => `  ✓ ${tx(x, 'title')}  [${x.tags}]`),
+    modules: () => [`${ODOO_WORK.length} Odoo deliveries in production:`, ...ODOO_WORK.map(w => `  ✓ ${(lang === 'ar' ? w.ar : w.en).padEnd(34)} ${w.mod}`), '', 'tip: goto odoo'],
     odoo: a => (/version|-v/.test(a) ? ['Odoo 17.0, Odoo 19.0 (Enterprise) · Python 3 · PostgreSQL'] : ['usage: odoo --version']),
     github: async () => {
       const u = gh(p.github); if (!u) return ['github: no profile set'];
@@ -41,7 +42,7 @@ export default function Terminal({ id, label, kicker, site, projects }) {
       if (!Array.isArray(r)) return ['github: API not answering, try again in a minute'];
       return [`${u}: ${r.length} most recently pushed`, ...r.map(x => `  ${x.name.padEnd(28)} ${x.language || ''}`)];
     },
-    goto: a => { const m = { about: 'bento', odoo: 'odoo', projects: 'projects', github: 'github', pipeline: 'infra', experience: 'experience', contact: 'contact', top: 'top' }[a]; if (!m) return ['goto: about | odoo | projects | github | pipeline | experience | contact']; go(m); return [`→ #${a}`]; },
+    goto: a => { const m = { about: 'bento', odoo: 'odoowork', demo: 'odoo', projects: 'projects', github: 'github', pipeline: 'infra', experience: 'experience', contact: 'contact', top: 'top' }[a]; if (!m) return ['goto: about | odoo | projects | github | pipeline | experience | contact']; go(m); return [`→ #${a}`]; },
     lang: a => { if (a !== 'ar' && a !== 'en') return ['usage: lang ar | lang en']; setLang(a); return [a === 'ar' ? 'تم التبديل إلى العربية' : 'switched to English']; },
     cv: () => { const el = document.querySelector('#top a[download], #top summary'); if (!el) return ['cv: not uploaded yet. Ask me through contact.']; el.click(); return ['downloading…']; },
     contact: () => [p.email && `email:    ${p.email}`, p.whatsapp && `whatsapp: ${p.whatsapp}`, p.github && `github:   ${p.github}`, p.linkedin && `linkedin: ${p.linkedin}`, 'or: goto contact'],
@@ -74,7 +75,7 @@ export default function Terminal({ id, label, kicker, site, projects }) {
   const chips = ['help', 'whoami', 'modules', 'github', 'odoo --version', lang === 'ar' ? 'lang en' : 'lang ar'];
 
   return (
-    <Section id={id} label={label} kicker={kicker}
+    <Section id={id} label={label} kicker={kicker} band
       intro={lang === 'ar' ? 'نفس المعلومات لمن يفضّل الكتابة. الأوامر حقيقية: تقرأ GitHub مباشرة وتبدّل اللغة وتتنقل في الصفحة.' : 'The same information, for people who would rather type. The commands are real: they read GitHub live, switch the language and move around the page.'}>
       <div dir="ltr" className="reveal card max-w-measure overflow-hidden bg-ink-950">
         <div className="flex items-center gap-1 border-b border-line px-2 py-1" aria-hidden="true">

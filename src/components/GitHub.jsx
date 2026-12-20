@@ -48,7 +48,7 @@ export default function GitHub({ id, label, kicker, site }) {
   );
 
   return (
-    <Section id={id} label={label} kicker={kicker}
+    <Section id={id} label={label} kicker={kicker} band
       intro={lang === 'ar' ? 'أرقام حية من GitHub تتحدث تلقائيًا، وليست مكتوبة باليد.' : 'Live numbers from GitHub that update themselves, not typed by hand.'}>
       <div ref={ref} className="grid gap-2 md:grid-cols-12">
         <div className="card reveal flex flex-col gap-3 p-3 md:col-span-5">

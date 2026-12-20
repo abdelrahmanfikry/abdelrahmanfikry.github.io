@@ -6,7 +6,7 @@ import { useT } from '../lib/i18n.jsx';
 export default function Experience({ id, label, kicker, site }) {
   const { tx } = useT();
   return (
-    <Section id={id} label={label} kicker={kicker} band>
+    <Section id={id} label={label} kicker={kicker}>
       <ol className="flex flex-col">
         {site.experience.map(e => (
           <li key={e.role + e.company} className="reveal grid gap-1 border-t border-line py-3 md:grid-cols-12 md:gap-3">

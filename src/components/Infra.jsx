@@ -34,7 +34,7 @@ export default function Infra({ id, label, kicker }) {
   const total = STAGES.slice(0, step).reduce((a, s) => a + s.secs, 0);
 
   return (
-    <Section id={id} label={label} kicker={kicker} band
+    <Section id={id} label={label} kicker={kicker}
       intro={lang === 'ar' ? 'كل موديول يمر بنفس الطريق قبل الإنتاج: فحص الكود، والاختبارات، والترجمة، ثم بيئة الاختبار ثم الإنتاج بموافقة. اضغط تشغيل لتراه. البيانات محاكاة.' : 'Every module takes the same road to production: lint, tests, translations, staging, then production on approval. Press Run to watch one go through. The data is a simulation.'}>
       <div className="reveal card overflow-hidden bg-ink-950">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-1">
