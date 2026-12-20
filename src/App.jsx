@@ -126,7 +126,6 @@ function Page({ site, sections, visible }) {
           </main>
           <footer className="page flex flex-wrap items-center justify-between gap-2 border-t border-line py-4 text-xs text-muted">
             <span>© 2026 {tx(site.profile, 'name')}</span>
-            {DEMO && <span className="font-mono text-xs">{t('demoNote')}</span>}
           </footer>
         </div>
       </div>
