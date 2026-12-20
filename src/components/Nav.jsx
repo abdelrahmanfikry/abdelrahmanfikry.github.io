@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useT } from '../lib/i18n.jsx';
+import { Icon } from './ui.jsx';
 
 // Solid bar, no blur. Links underline when active or hovered, so state is not colour alone.
-export default function Nav({ site, sections }) {
+export default function Nav({ site, sections, onSearch }) {
   const { t, tx, lang, setLang } = useT();
   const [active, setActive] = useState('');
   useEffect(() => {
@@ -14,7 +15,7 @@ export default function Nav({ site, sections }) {
   const name = tx(site.profile, 'name');
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink-950">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink-950 lg:hidden">
       <nav aria-label="Main" className="page flex min-h-7 items-center justify-between gap-2">
         <a href="#top" className="flex min-h-tap min-w-tap items-center gap-1 rounded">
           <img src="./favicon.svg" width="32" height="32" alt="" className="h-4 w-4" />
@@ -32,6 +33,7 @@ export default function Nav({ site, sections }) {
           ))}
         </ul>
         <div className="flex items-center gap-1">
+          <button type="button" onClick={onSearch} aria-label={lang === 'ar' ? 'بحث' : 'Search'} className="btn min-w-tap px-1 text-muted hover:text-fg"><Icon name="search" size={20} /></button>
           <button type="button" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={t('langLabel')}
             lang={lang === 'ar' ? 'en' : 'ar'} className="btn min-w-tap px-1 text-sm text-muted hover:text-fg hover:underline underline-offset-8">
             {t('lang')}

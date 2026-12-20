@@ -10,7 +10,7 @@ export default function Bento({ id, label, kicker, site }) {
   return (
     <Section id={id} label={label} kicker={kicker} band>
       <div className="grid grid-cols-1 gap-2 md:grid-cols-6">
-        <article className="card reveal flex flex-col gap-3 p-3 md:col-span-3 md:row-span-2">
+        <article className="card beam reveal flex flex-col gap-3 p-3 md:col-span-3 md:row-span-2">
           <div className="flex items-center gap-2">
             <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded bg-ink-800 text-xl font-semibold text-muted sm:h-14 sm:w-14">
               {photo ? <img src={photo} width="112" height="112" alt={tx(p, 'name')} loading="lazy" decoding="async" className="h-full w-full object-cover" /> : initials}

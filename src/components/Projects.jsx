@@ -81,7 +81,7 @@ function Modal({ p, onClose }) {
           <p className="max-w-measure text-lg text-muted">{tx(p, 'desc')}</p>
           <ul className="flex flex-wrap gap-1">{tags(p.tags).map(x => <li key={x} className="chip">{x}</li>)}</ul>
         </div>
-        <dl className="grid gap-2 lg:grid-cols-3">
+        <dl className="grid gap-2">
           <div className="card p-3"><dt className="eyebrow">{t('challenge')}</dt><dd className="mt-1 text-base">{tx(p, 'problem')}</dd></div>
           <div className="card p-3"><dt className="eyebrow">{t('approach')}</dt><dd className="mt-1 text-base">{tx(p, 'approach')}</dd></div>
           <div className="card border-accent p-3"><dt className="eyebrow">{t('result')}</dt><dd className="mt-1 text-3xl font-semibold">{tx(p, 'metric')}</dd><dd className="text-base text-muted">{tx(p, 'metricLabel')}</dd></div>

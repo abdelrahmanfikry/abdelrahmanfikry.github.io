@@ -16,8 +16,8 @@ export default function Contact({ id, label, kicker, site }) {
   const msg = { idle: lang === 'ar' ? 'تصل مباشرة إلى بريدي.' : 'Goes straight to my inbox.', sending: t('sending'), sent: t('sent'), error: t('failed') }[state];
   return (
     <Section id={id} label={label} kicker={kicker} band>
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="reveal flex flex-col gap-3 lg:col-span-5">
+      <div className="grid gap-6">
+        <div className="reveal flex flex-col gap-3">
           <p className="text-3xl font-semibold tracking-tight text-fg">{tx(site, 'contactTitle')}</p>
           <p className="text-base text-muted">{tx(p, 'availableText')}</p>
           <ul className="flex flex-col">
@@ -28,7 +28,7 @@ export default function Contact({ id, label, kicker, site }) {
           </ul>
           <div><CvButton p={p} /></div>
         </div>
-        <form onSubmit={submit} className="reveal flex flex-col gap-2 lg:col-span-7">
+        <form onSubmit={submit} className="reveal flex flex-col gap-2">
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="flex flex-col gap-1 text-sm text-muted">{t('name')}<input name="name" required maxLength={100} autoComplete="name" className={field} /></label>
             <label className="flex flex-col gap-1 text-sm text-muted">{t('email')}<input name="email" type="email" required maxLength={150} autoComplete="email" className={field} /></label>

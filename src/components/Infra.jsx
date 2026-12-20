@@ -44,8 +44,8 @@ export default function Infra({ id, label, kicker }) {
           </button>
         </div>
 
-        <div className="grid lg:grid-cols-12">
-          <div className="flex min-w-0 flex-col gap-3 border-line p-3 lg:col-span-7 lg:border-e">
+        <div className="grid">
+          <div className="flex min-w-0 flex-col gap-3 border-line p-3 lg:border-e">
             <ol dir="ltr" className="grid grid-cols-5 gap-1" aria-label="Pipeline stages">
               {STAGES.map((s, i) => {
                 const st = i < step ? 'done' : i === step && running ? 'run' : 'wait';
@@ -66,7 +66,7 @@ export default function Infra({ id, label, kicker }) {
             </div>
           </div>
 
-          <div className="min-w-0 border-t border-line p-3 lg:col-span-5 lg:border-t-0">
+          <div className="min-w-0 border-t border-line p-3 lg:border-t-0">
             <table dir="ltr" className="w-full font-mono text-sm">
               <caption className="eyebrow mb-1 text-start">{lang === 'ar' ? 'الموديولات بعد النشر' : 'Modules after deploy'}</caption>
               <thead><tr className="text-start text-xs text-muted"><th className="py-1 text-start font-normal">module</th><th className="py-1 text-start font-normal">version</th><th className="py-1 text-end font-normal">state</th></tr></thead>

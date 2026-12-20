@@ -1,33 +1,10 @@
-import { Component, lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon, CvButton } from './ui.jsx';
 import { useT } from '../lib/i18n.jsx';
 import { ODOO_WORK } from '../lib/odoo-work.js';
 
-const Scene3D = lazy(() => import('./Scene3D.jsx'));
-
-// The scene is decoration. It loads only on wide screens with WebGL, after the
-// page is idle, and a failure inside it never takes the page down.
-class SceneBoundary extends Component {
-  state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  render() { return this.state.failed ? null : this.props.children; }
-}
-function useSceneAllowed() {
-  const [ok, setOk] = useState(false);
-  useEffect(() => {
-    if (!matchMedia('(min-width: 1024px)').matches) return;
-    let gl = false;
-    try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch {}
-    if (!gl) return;
-    const go = () => setOk(true);
-    const idle = window.requestIdleCallback || (f => setTimeout(f, 600));
-    if (document.readyState === 'complete') idle(go); else addEventListener('load', () => idle(go), { once: true });
-  }, []);
-  return ok;
-}
-
 // Types out real module names, one after another, like a shell working through them.
-function Typed() {
+export function Typed() {
   const mods = [...new Set(ODOO_WORK.map(w => w.mod))];
   const [txt, setTxt] = useState(mods[0]);
   useEffect(() => {
@@ -57,18 +34,14 @@ function Headline({ text }) {
 export default function Hero({ site }) {
   const p = site.profile;
   const { t, tx } = useT();
-  const scene = useSceneAllowed();
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden lg:hidden">
       <div className="hero-bg" aria-hidden="true"><span className="glow glow-a" /><span className="glow glow-b" /></div>
-      {/* The scene sits behind the text, takes no input and is muted, so the headline stays the focal point. */}
-      <div className="pointer-events-none absolute inset-y-0 end-0 -z-10 hidden w-5/12 lg:block" aria-hidden="true">
-        {scene && <SceneBoundary><Suspense fallback={null}><Scene3D /></Suspense></SceneBoundary>}
-      </div>
+
 
       <div className="page flex min-h-svh flex-col justify-center pb-6 pt-14">
-        <div className="max-w-measure lg:w-7/12">
+        <div className="max-w-measure">
           <p className="eyebrow enter enter-1">{tx(p, 'title')} · {tx(p, 'location')}</p>
           <h1 id="hero-title" className="enter enter-2 mt-2 text-balance text-5xl font-semibold tracking-tight text-fg sm:text-6xl lg:text-7xl">
             <Headline text={tx(p, 'headline')} />

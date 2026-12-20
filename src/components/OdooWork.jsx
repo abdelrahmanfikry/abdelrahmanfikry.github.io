@@ -38,7 +38,7 @@ export default function OdooWork({ id, label, kicker }) {
         ))}
       </div>
 
-      <ul className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-2 md:grid-cols-2">
         {shown.map(w => (
           <li key={w.en} className="reveal card flex flex-col overflow-hidden">
             <div dir="ltr" className="flex items-center justify-between gap-1 border-b border-line bg-ink-950 px-2 py-1">
