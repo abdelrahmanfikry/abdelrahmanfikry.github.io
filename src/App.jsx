@@ -47,7 +47,7 @@ function useReveal(ready) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target; io.unobserve(el);
-      if (el.tagName === 'DD') count(el); else el.classList.add('is-in');
+      if (el.tagName === 'DD') count(el.querySelector('bdi') || el); else el.classList.add('is-in');
     }), { rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('.reveal').forEach(el => {
       const sib = [...el.parentElement.children].filter(x => x.classList.contains('reveal'));

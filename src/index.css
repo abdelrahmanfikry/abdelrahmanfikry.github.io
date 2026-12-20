@@ -110,7 +110,7 @@ li.card:hover, .lift:hover { transform: translateY(-4px); }
   background: radial-gradient(600px circle at var(--gx, 30%) var(--gy, 20%), rgb(76 183 130 / 0.07), transparent 80%); }
 @media (max-width: 1023px) { .spot { display: none; } }
 
-.side-link { display: flex; align-items: center; gap: 16px; min-height: 32px; color: #A1A1AA; }
+.side-link { display: flex; align-items: center; gap: 16px; min-height: 44px; color: #A1A1AA; }
 .side-line { height: 1px; width: 32px; background: #52525B; transition: width 200ms, background 200ms; }
 .side-label { transition: color 200ms; }
 .side-link:hover .side-line, .side-link.is-on .side-line { width: 64px; background: #F4F4F5; }
@@ -149,7 +149,7 @@ li.card:hover, .lift:hover { transform: translateY(-4px); }
 @keyframes pop { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
 
 @media (max-height: 820px) {
-  .side-link { min-height: 26px; }
+  .side-link { min-height: 36px; }
   .tall-only { display: none; }
 }
 
