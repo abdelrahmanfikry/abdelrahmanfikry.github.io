@@ -13,11 +13,11 @@ import OdooDemo from './components/OdooDemo.jsx';
 import GitHub from './components/GitHub.jsx';
 import OdooWork from './components/OdooWork.jsx';
 import CaseStudies from './components/CaseStudies.jsx';
-import Aside from './components/Aside.jsx';
+import About from './components/About.jsx';
 import Palette from './components/Palette.jsx';
 import { LangContext, useT } from './lib/i18n.jsx';
 
-const BLOCKS = { bento: Bento, odoo: OdooDemo, odoowork: OdooWork, cases: CaseStudies, github: GitHub, infra: Infra, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
+const BLOCKS = { bento: About, odoo: OdooDemo, odoowork: OdooWork, cases: CaseStudies, github: GitHub, infra: Infra, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
 
 // Motion enhancements. Nothing is hidden by default, so the page reads with
 // JavaScript off; with reduced motion asked for, only the pointer light stays.
@@ -115,18 +115,16 @@ function Page({ site, sections, visible }) {
   const [search, setSearch] = useState(false);
   return (
     <>
-      <div className="spot" aria-hidden="true" />
       <Palette open={search} setOpen={setSearch} site={site} sections={sections} projects={visible} />
       <a href="#main" className="btn-primary sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1 focus:z-50">{t('skip')}</a>
       <Nav site={site} sections={sections} onSearch={() => setSearch(true)} />
-      <div className="lg:mx-auto lg:flex lg:max-w-shell lg:gap-10 lg:px-6">
-        <Aside site={site} sections={sections} onSearch={() => setSearch(true)} />
-        <div className="min-w-0 lg:flex-1">
+      <div>
+        <div>
           <main id="main">
             <Hero site={site} />
             {sections.map((s, i) => { const B = BLOCKS[s.key]; return <B key={s.key} id={s.key} label={tx(s, 'label')} kicker={String(i + 1).padStart(2, '0')} site={site} projects={visible} />; })}
           </main>
-          <footer className="page flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-muted lg:max-w-none lg:px-0">
+          <footer className="page flex flex-wrap items-center justify-between gap-2 border-t border-line py-4 text-xs text-muted">
             <span>© 2026 {tx(site.profile, 'name')}</span>
             {DEMO && <span className="font-mono text-xs">{t('demoNote')}</span>}
           </footer>
